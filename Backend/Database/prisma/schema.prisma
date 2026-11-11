@@ -1,0 +1,238 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+model Supplier {
+  supplierId Int    @id @default(autoincrement()) @map("supplier_id")
+  name       String
+  contactNo  String @map("contact_no")
+  email      String @unique
+  address    String
+
+  materialOrders MaterialOrder[]
+
+  @@map("SUPPLIER")
+}
+
+
+model User {
+  userId    Int     @id @default(autoincrement()) @map("user_id")
+  username  String  @unique
+  password  String
+  name      String
+  role      String
+  contactNo String? @map("contact_no")
+  status    String  @default("Active")
+
+  materialOrders  MaterialOrder[]  @relation("OrderCreator")
+  productionPlans ProductionPlan[] @relation("PlanCreator")
+  inspections     QCInspection[]   @relation("Inspector")
+
+  @@map("USER")
+}
+
+
+model MaterialOrder {
+  orderId   Int      @id @default(autoincrement()) @map("order_id")
+  orderDate DateTime @default(now()) @db.Date @map("order_date")
+  status    String   @default("Pending")
+
+  createdBy  Int @map("created_by")
+  supplierId Int @map("supplier_id")
+
+  creator  User     @relation("OrderCreator", fields: [createdBy], references: [userId])
+  supplier Supplier @relation(fields: [supplierId], references: [supplierId])
+
+  items MaterialOrderItem[]
+
+  @@index([createdBy])
+  @@index([supplierId])
+  @@map("MATERIAL_ORDER")
+}
+
+
+model RawMaterial {
+  materialId   Int     @id @default(autoincrement()) @map("material_id")
+  materialName String  @map("material_name")
+  category     String
+  unit         String
+  description  String?
+
+  orderItems MaterialOrderItem[]
+
+  @@map("RAW_MATERIAL")
+}
+
+
+model MaterialOrderItem {
+  orderId    Int    @map("order_id")
+  materialId Int    @map("material_id")
+  quantity   Decimal @db.Decimal(12, 2)
+
+  materialOrder MaterialOrder @relation(fields: [orderId], references: [orderId])
+  rawMaterial   RawMaterial   @relation(fields: [materialId], references: [materialId])
+
+  @@id([orderId, materialId])
+  @@index([materialId])
+  @@map("MATERIAL_ORDER_ITEM")
+}
+
+
+model Product {
+  productId   Int     @id @default(autoincrement()) @map("product_id")
+  productName String  @map("product_name")
+  category    String
+  description String?
+  unit        String
+
+  productionPlans ProductionPlan[]
+  finishedStocks  FinishedStock[]
+
+  @@map("PRODUCT")
+}
+
+
+model ProductionPlan {
+  planId         Int      @id @default(autoincrement()) @map("plan_id")
+  planDate       DateTime @default(now()) @db.Date @map("plan_date")
+  targetQuantity Int      @map("target_quantity")
+  startDate      DateTime @db.Date @map("start_date")
+  endDate        DateTime? @db.Date @map("end_date")
+  status         String   @default("Planned")
+
+  createdBy Int @map("created_by")
+  productId Int @map("product_id")
+
+  creator User    @relation("PlanCreator", fields: [createdBy], references: [userId])
+  product Product @relation(fields: [productId], references: [productId])
+
+  batches Batch[]
+
+  @@index([createdBy])
+  @@index([productId])
+  @@map("PRODUCTION_PLAN")
+}
+
+
+model Batch {
+  batchId      Int       @id @default(autoincrement()) @map("batch_id")
+  planId       Int       @map("plan_id")
+  batchNumber  String    @map("batch_number")
+  quantity     Int
+  startDate    DateTime? @db.Date @map("start_date")
+  status       String    @default("Pending")
+  currentStage String?   @map("current_stage")
+
+  productionPlan ProductionPlan @relation(fields: [planId], references: [planId])
+
+  stages         BatchStage[]
+  inspections    QCInspection[]
+  finishedStocks FinishedStock[]
+
+  @@unique([planId, batchNumber])
+  @@index([planId])
+  @@map("BATCH")
+}
+
+
+model BatchStage {
+  stageId   Int       @id @default(autoincrement()) @map("stage_id")
+  batchId   Int       @map("batch_id")
+  stageName String    @map("stage_name")
+  startDate DateTime? @db.Date @map("start_date")
+  endDate   DateTime? @db.Date @map("end_date")
+  status    String    @default("Pending")
+
+  batch Batch @relation(fields: [batchId], references: [batchId])
+
+  @@index([batchId])
+  @@map("BATCH_STAGE")
+}
+
+
+model QCInspection {
+  inspectionId Int    @id @default(autoincrement()) @map("inspection_id")
+  batchId      Int    @map("batch_id")
+  result       String
+  inspectedBy  Int    @map("inspected_by")
+  remarks      String?
+  status       String @default("Pending")
+
+  batch     Batch @relation(fields: [batchId], references: [batchId])
+  inspector User  @relation("Inspector", fields: [inspectedBy], references: [userId])
+
+  reworks        Rework[]
+  finishedStocks FinishedStock[]
+
+  @@index([batchId])
+  @@index([inspectedBy])
+  @@map("QC_INSPECTION")
+}
+
+
+model Rework {
+  reworkId     Int       @id @default(autoincrement()) @map("rework_id")
+  inspectionId Int       @map("inspection_id")
+  reworkReason String    @map("rework_reason")
+  assignedTo   String?   @map("assigned_to")
+  startDate    DateTime? @db.Date @map("start_date")
+  endDate      DateTime? @db.Date @map("end_date")
+  status       String    @default("Pending")
+  remarks      String?
+
+  inspection QCInspection @relation(fields: [inspectionId], references: [inspectionId])
+
+  @@index([inspectionId])
+  @@map("REWORK")
+}
+
+
+model FinishedStock {
+  stockId      Int      @id @default(autoincrement()) @map("stock_id")
+  batchId      Int      @map("batch_id")
+  productId    Int      @map("product_id")
+  inspectionId Int      @map("inspection_id")
+  quantity     Int
+  dateAdded    DateTime @default(now()) @db.Date @map("date_added")
+  location     String?
+  status       String   @default("Available")
+
+  batch      Batch        @relation(fields: [batchId], references: [batchId])
+  product    Product      @relation(fields: [productId], references: [productId])
+  inspection QCInspection @relation(fields: [inspectionId], references: [inspectionId])
+
+  dispatches Dispatch[]
+
+  @@index([batchId])
+  @@index([productId])
+  @@index([inspectionId])
+  @@map("FINISHED_STOCK")
+}
+
+
+model Dispatch {
+  dispatchId       Int      @id @default(autoincrement()) @map("dispatch_id")
+  stockId          Int      @map("stock_id")
+  dispatchDate     DateTime @default(now()) @db.Date @map("dispatch_date")
+  quantity         Int
+  customerName     String   @map("customer_name")
+  address          String
+  transportDetails String?  @map("transport_details")
+  status           String   @default("Pending")
+
+  stock FinishedStock @relation(fields: [stockId], references: [stockId])
+
+  @@index([stockId])
+  @@map("DISPATCH")
+}
