@@ -1,10 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ROLES, getRoleById } from '../roles';
+import { useAuth } from '../context/AuthContext';
+import { api } from '../services/api';
+import InitialSetupModal from './Phase1/InitialSetupModal';
 
 export default function RoleSelect() {
   const navigate = useNavigate();
   const { role: routeRoleParam } = useParams();
+  const { login, setUser, setToken } = useAuth();
 
   const initialRole = routeRoleParam ? getRoleById(routeRoleParam) : null;
   const [selectedRole, setSelectedRole] = useState(initialRole);
@@ -13,6 +17,21 @@ export default function RoleSelect() {
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [hasNoUsers, setHasNoUsers] = useState(false);
+  const [showSetupModal, setShowSetupModal] = useState(false);
+
+  // Check if system has users
+  useEffect(() => {
+    api.auth.checkStatus()
+      .then((res) => {
+        if (res.data?.initialized === false) {
+          setHasNoUsers(true);
+        }
+      })
+      .catch(() => {
+        // Backend might be offline or using mock
+      });
+  }, []);
 
   useEffect(() => {
     if (routeRoleParam) {
@@ -45,7 +64,7 @@ export default function RoleSelect() {
     navigate('/', { replace: true });
   };
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
     if (!username.trim() || !password.trim()) {
       setMessage({ type: 'error', text: 'Enter both username and password.' });
@@ -53,13 +72,24 @@ export default function RoleSelect() {
     }
 
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setMessage(null);
+
+    try {
+      await login(username.trim(), password.trim());
       setMessage({
         type: 'success',
-        text: `✓ Login verified for ${selectedRole.name}! (Phase 1 prototype flow confirmed. Phase 2 connects SQL database).`
+        text: `✓ Login verified for ${selectedRole?.name || 'User'}! Redirecting to Workspace...`,
       });
-    }, 350);
+      setTimeout(() => {
+        navigate('/workspace');
+      }, 400);
+    } catch (err) {
+      setIsSubmitting(false);
+      setMessage({
+        type: 'error',
+        text: err.message || 'Login failed. Please check your credentials.',
+      });
+    }
   };
 
   const handlePrefill = () => {
@@ -70,9 +100,22 @@ export default function RoleSelect() {
     }
   };
 
+  // Demo bypass for immediate interface exploration
+  const handleDemoBypass = () => {
+    const demoUser = {
+      userId: 1,
+      username: username || 'general.manager',
+      name: selectedRole?.name === 'Admin' ? 'System Administrator' : 'Rajesh Sharma (GM)',
+      role: selectedRole?.name || 'General Manager',
+    };
+    setUser(demoUser);
+    setToken('demo-phase1-token');
+    navigate('/workspace');
+  };
+
   return (
     <div className="user-type-page">
-      {/* VIEW 2: When a role is selected (Matches Screenshot 2) */}
+      {/* VIEW 2: When a role is selected */}
       {selectedRole ? (
         <div className="login-card-wrapper" style={{ width: 'min(480px, 100%)' }}>
           <div className="login-direct-card" id="view-selected-role">
@@ -89,6 +132,41 @@ export default function RoleSelect() {
                 <span>&#x1F504; Select a different role</span>
               </button>
             </div>
+
+            {hasNoUsers && (
+              <div
+                style={{
+                  background: '#fef3c7',
+                  border: '1px solid #fde68a',
+                  color: '#92400e',
+                  padding: '10px 14px',
+                  borderRadius: '8px',
+                  fontSize: '0.82rem',
+                  marginBottom: '1rem',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                }}
+              >
+                <span>⚡ Database has no users yet.</span>
+                <button
+                  type="button"
+                  onClick={() => setShowSetupModal(true)}
+                  style={{
+                    background: '#d97706',
+                    color: '#fff',
+                    border: 'none',
+                    padding: '4px 8px',
+                    borderRadius: '4px',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    fontSize: '0.75rem',
+                  }}
+                >
+                  Create User
+                </button>
+              </div>
+            )}
 
             <p className="login-selected-prompt">
               Enter your username and password to continue.
@@ -129,6 +207,24 @@ export default function RoleSelect() {
                 {isSubmitting ? "Authenticating..." : `Login as ${selectedRole.name}`}
               </button>
 
+              <div style={{ textAlign: 'center', marginTop: '10px' }}>
+                <button
+                  type="button"
+                  onClick={handleDemoBypass}
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    color: 'var(--primary)',
+                    fontSize: '0.82rem',
+                    textDecoration: 'underline',
+                    cursor: 'pointer',
+                    fontWeight: 600,
+                  }}
+                >
+                  Enter Phase 1 Workspace as Demo {selectedRole.name} &rarr;
+                </button>
+              </div>
+
               {message && (
                 <p className={`user-type-message user-type-message-${message.type}`} id="login-message-box">
                   {message.text}
@@ -138,9 +234,8 @@ export default function RoleSelect() {
           </div>
         </div>
       ) : (
-        /* VIEW 1: When no role selected (Matches Screenshot 1 without Back buttons) */
+        /* VIEW 1: When no role selected */
         <div className="user-type-panel" id="view-role-selection">
-          {/* Brand header matching screenshot */}
           <div className="user-type-brand">
             <img 
               src="/prabhat_logo.png" 
@@ -153,10 +248,9 @@ export default function RoleSelect() {
             </div>
           </div>
 
-          {/* Title and description */}
           <h1>Select User Type</h1>
           <p className="user-type-description">
-            Choose the role you want to continue with and proceed to the next step.
+            Choose your role to access the Garment Manufacturing System Phase 1 interface.
           </p>
 
           <div className="user-type-buttons" id="view-role-buttons">
@@ -172,7 +266,39 @@ export default function RoleSelect() {
               </button>
             ))}
           </div>
+
+          <div style={{ textAlign: 'center', marginTop: '1.5rem' }}>
+            <button
+              type="button"
+              onClick={() => {
+                const gmRole = ROLES.find((r) => r.id === 'general-manager') || ROLES[1];
+                handleSelectRole(gmRole);
+              }}
+              style={{
+                background: 'var(--soft-green)',
+                color: 'var(--primary)',
+                border: '1px solid rgba(85, 107, 47, 0.3)',
+                padding: '0.5rem 1rem',
+                borderRadius: '8px',
+                fontSize: '0.85rem',
+                fontWeight: 600,
+                cursor: 'pointer',
+              }}
+            >
+              🚀 Launch General Manager Workspace (Phase 1) &rarr;
+            </button>
+          </div>
         </div>
+      )}
+
+      {showSetupModal && (
+        <InitialSetupModal
+          onClose={() => setShowSetupModal(false)}
+          onSuccess={(msg) => {
+            setMessage({ type: 'success', text: msg });
+            setHasNoUsers(false);
+          }}
+        />
       )}
     </div>
   );

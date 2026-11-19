@@ -1,0 +1,120 @@
+/**
+ * api.js - Centralized API Service for Prabhat Creations GMS
+ * Connects frontend to backend endpoints with automatic JWT token attachment and error handling.
+ */
+
+const API_BASE = '/api';
+
+function getAuthHeader() {
+  const token = localStorage.getItem('gms_token');
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
+async function request(endpoint, options = {}) {
+  const url = `${API_BASE}${endpoint}`;
+  const headers = {
+    'Content-Type': 'application/json',
+    ...getAuthHeader(),
+    ...options.headers,
+  };
+
+  try {
+    const res = await fetch(url, {
+      ...options,
+      headers,
+    });
+
+    const data = await res.json().catch(() => null);
+
+    if (!res.ok) {
+      const errorMessage = data?.message || `Request failed with status ${res.status}`;
+      const error = new Error(errorMessage);
+      error.status = res.status;
+      error.details = data?.details || null;
+      throw error;
+    }
+
+    return data;
+  } catch (err) {
+    if (err.name === 'TypeError' && err.message.includes('fetch')) {
+      throw new Error('Unable to reach backend server. Please make sure the backend is running on port 5000.');
+    }
+    throw err;
+  }
+}
+
+export const api = {
+  // Auth & User Management
+  auth: {
+    checkStatus: () => request('/auth/status'),
+    setupInitial: (userData) => request('/auth/setup', { method: 'POST', body: JSON.stringify(userData) }),
+    login: (username, password) => request('/auth/login', { method: 'POST', body: JSON.stringify({ username, password }) }),
+    getProfile: () => request('/auth/me'),
+    listUsers: () => request('/auth/users'),
+    createUser: (userData) => request('/auth/users', { method: 'POST', body: JSON.stringify(userData) }),
+  },
+
+  // Suppliers
+  suppliers: {
+    list: () => request('/suppliers'),
+    getById: (id) => request(`/suppliers/${id}`),
+    create: (supplierData) => request('/suppliers', { method: 'POST', body: JSON.stringify(supplierData) }),
+  },
+
+  // Raw Materials & Stock Summary
+  rawMaterials: {
+    list: () => request('/raw-materials'),
+    getStockSummary: () => request('/raw-materials/stock'),
+    create: (materialData) => request('/raw-materials', { method: 'POST', body: JSON.stringify(materialData) }),
+  },
+
+  // Products
+  products: {
+    list: () => request('/products'),
+    getById: (id) => request(`/products/${id}`),
+    create: (productData) => request('/products', { method: 'POST', body: JSON.stringify(productData) }),
+  },
+
+  // Material Orders (Procurement - US-03, US-04)
+  materialOrders: {
+    list: (params = {}) => {
+      const query = new URLSearchParams(params).toString();
+      return request(`/material-orders${query ? `?${query}` : ''}`);
+    },
+    getById: (id) => request(`/material-orders/${id}`),
+    create: (orderData) => request('/material-orders', { method: 'POST', body: JSON.stringify(orderData) }),
+    updateStatus: (id, status) => request(`/material-orders/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) }),
+    recordReceipt: (id, receiptData) => request(`/material-orders/${id}/receipts`, { method: 'POST', body: JSON.stringify(receiptData) }),
+    verify: (id) => request(`/material-orders/${id}/verify`, { method: 'POST' }),
+  },
+
+  // Production Plans (US-05)
+  productionPlans: {
+    list: (params = {}) => {
+      const query = new URLSearchParams(params).toString();
+      return request(`/production-plans${query ? `?${query}` : ''}`);
+    },
+    getById: (id) => request(`/production-plans/${id}`),
+    create: (planData) => request('/production-plans', { method: 'POST', body: JSON.stringify(planData) }),
+  },
+
+  // Batches (Phase 2 - US-06, US-07, US-08)
+  batches: {
+    list: (params = {}) => {
+      const query = new URLSearchParams(params).toString();
+      return request(`/batches${query ? `?${query}` : ''}`);
+    },
+    getById: (id) => request(`/batches/${id}`),
+    create: (batchData) => request('/batches', { method: 'POST', body: JSON.stringify(batchData) }),
+    updateStageStatus: (batchId, stageId, status) =>
+      request(`/batches/${batchId}/stages/${stageId}/status`, { method: 'PATCH', body: JSON.stringify({ status }) }),
+    recordDailyProgress: (batchId, stageId, progressData) =>
+      request(`/batches/${batchId}/stages/${stageId}/progress`, { method: 'POST', body: JSON.stringify(progressData) }),
+  },
+
+  // Stage Queues & Allocation (Phase 2 - US-16, US-18)
+  stages: {
+    getQueue: (stageName) => request(`/stages/${stageName}/queue`),
+    offerNextBatch: (stageName) => request(`/stages/${stageName}/next-batch`, { method: 'POST' }),
+  },
+};
