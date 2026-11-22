@@ -78,5 +78,33 @@ export class AuthController {
       next(error);
     }
   }
+
+  static async updateUser(req: Request, res: Response, next: NextFunction) {
+    try {
+      const userId = parseInt(String(req.params.id), 10);
+      const user = await AuthService.updateUser(userId, req.body);
+      res.json({
+        success: true,
+        message: "User account updated successfully.",
+        data: user,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  static async deleteUser(req: Request, res: Response, next: NextFunction) {
+    try {
+      const userId = parseInt(String(req.params.id), 10);
+      const result = await AuthService.deleteUser(userId);
+      res.json({
+        success: true,
+        message: "User account deleted/deactivated successfully.",
+        data: result,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
 }
 

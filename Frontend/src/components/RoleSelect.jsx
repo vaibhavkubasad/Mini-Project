@@ -75,13 +75,16 @@ export default function RoleSelect() {
     setMessage(null);
 
     try {
-      await login(username.trim(), password.trim());
+      const res = await login(username.trim(), password.trim());
+      const userRole = res?.user?.role || selectedRole?.name;
+      const targetRoute = userRole === 'Admin' ? '/admin' : '/workspace';
+
       setMessage({
         type: 'success',
-        text: `✓ Login verified for ${selectedRole?.name || 'User'}! Redirecting to Workspace...`,
+        text: `✓ Login verified for ${selectedRole?.name || 'User'}! Redirecting...`,
       });
       setTimeout(() => {
-        navigate('/workspace');
+        navigate(targetRoute);
       }, 400);
     } catch (err) {
       setIsSubmitting(false);
@@ -102,15 +105,16 @@ export default function RoleSelect() {
 
   // Demo bypass for immediate interface exploration
   const handleDemoBypass = () => {
+    const isAdmin = selectedRole?.name === 'Admin';
     const demoUser = {
       userId: 1,
-      username: username || 'general.manager',
-      name: selectedRole?.name === 'Admin' ? 'System Administrator' : 'Rajesh Sharma (GM)',
-      role: selectedRole?.name || 'General Manager',
+      username: username || (isAdmin ? 'admin.user' : 'general.manager'),
+      name: isAdmin ? 'System Administrator' : 'Rajesh Sharma (GM)',
+      role: selectedRole?.name || (isAdmin ? 'Admin' : 'General Manager'),
     };
     setUser(demoUser);
     setToken('demo-phase1-token');
-    navigate('/workspace');
+    navigate(isAdmin ? '/admin' : '/workspace');
   };
 
   return (
