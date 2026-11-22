@@ -142,4 +142,80 @@ export class AuthService {
 
     return user;
   }
+
+  static async updateUser(
+    userId: number,
+    data: {
+      name?: string;
+      role?: string;
+      contactNo?: string;
+      status?: string;
+      password?: string;
+    }
+  ) {
+    const existing = await prisma.user.findUnique({
+      where: { userId },
+    });
+
+    if (!existing) {
+      throw new AppError(`User with ID ${userId} not found.`, 404);
+    }
+
+    const updatePayload: any = {};
+    if (data.name?.trim()) updatePayload.name = data.name.trim();
+    if (data.role?.trim()) updatePayload.role = data.role.trim();
+    if (data.contactNo !== undefined) updatePayload.contactNo = data.contactNo?.trim() || null;
+    if (data.status?.trim()) updatePayload.status = data.status.trim();
+    if (data.password?.trim()) {
+      updatePayload.password = await bcrypt.hash(data.password.trim(), 10);
+    }
+
+    return prisma.user.update({
+      where: { userId },
+      data: updatePayload,
+      select: {
+        userId: true,
+        username: true,
+        name: true,
+        role: true,
+        contactNo: true,
+        status: true,
+      },
+    });
+  }
+
+  static async deleteUser(userId: number) {
+    const existing = await prisma.user.findUnique({
+      where: { userId },
+    });
+
+    if (!existing) {
+      throw new AppError(`User with ID ${userId} not found.`, 404);
+    }
+
+    // Toggle status to Inactive or delete if no relations
+    try {
+      return await prisma.user.delete({
+        where: { userId },
+        select: {
+          userId: true,
+          username: true,
+          name: true,
+        },
+      });
+    } catch {
+      // If user has foreign key records (orders/plans), deactivate instead
+      return prisma.user.update({
+        where: { userId },
+        data: { status: "Inactive" },
+        select: {
+          userId: true,
+          username: true,
+          name: true,
+          status: true,
+        },
+      });
+    }
+  }
 }
+

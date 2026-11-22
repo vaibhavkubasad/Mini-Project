@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import RoleSelect from './components/RoleSelect';
 import Phase1Workspace from './components/Phase1/Phase1Workspace';
+import AdminWorkspace from './components/Admin/AdminWorkspace';
 
 function ProtectedRoute({ children }) {
   const { isAuthenticated } = useAuth();
@@ -24,6 +25,16 @@ export default function App() {
             <Route path="/signin" element={<RoleSelect />} />
             <Route path="/usertype" element={<RoleSelect />} />
             <Route path="/login/:role" element={<RoleSelect />} />
+
+            {/* Admin Governance & Oversight Workspace */}
+            <Route
+              path="/admin"
+              element={
+                <ProtectedRoute>
+                  <AdminWorkspace />
+                </ProtectedRoute>
+              }
+            />
 
             {/* Phase 1 General Manager & Procurement Workspace */}
             <Route

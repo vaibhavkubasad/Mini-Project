@@ -140,6 +140,16 @@ export default function Phase1Workspace() {
           </div>
 
           <div className="workspace-user-bar">
+            {user?.role === 'Admin' && (
+              <button
+                className="btn-table-action"
+                onClick={() => navigate('/admin')}
+                style={{ display: 'flex', alignItems: 'center', gap: '4px' }}
+                title="Return to Admin Governance Center"
+              >
+                <span>🛡️ Admin Center</span>
+              </button>
+            )}
             <div className="user-badge-pill">
               <span>👤 <strong>{user?.name || 'General Manager'}</strong></span>
               <span className="user-role-tag">{user?.role || 'General Manager'}</span>

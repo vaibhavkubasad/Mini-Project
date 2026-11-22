@@ -52,6 +52,8 @@ export const api = {
     getProfile: () => request('/auth/me'),
     listUsers: () => request('/auth/users'),
     createUser: (userData) => request('/auth/users', { method: 'POST', body: JSON.stringify(userData) }),
+    updateUser: (id, userData) => request(`/auth/users/${id}`, { method: 'PATCH', body: JSON.stringify(userData) }),
+    deleteUser: (id) => request(`/auth/users/${id}`, { method: 'DELETE' }),
   },
 
   // Suppliers
