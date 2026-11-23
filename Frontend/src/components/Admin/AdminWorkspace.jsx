@@ -157,6 +157,15 @@ export default function AdminWorkspace() {
           <div className="workspace-user-bar">
             <button
               className="btn-table-action"
+              onClick={() => navigate('/supervisor')}
+              title="Inspect Floor Supervisor Operations"
+              style={{ display: 'flex', alignItems: 'center', gap: '4px' }}
+            >
+              <span>⚙️ Floor Terminal</span>
+            </button>
+
+            <button
+              className="btn-table-action"
               onClick={() => navigate('/workspace')}
               title="Inspect factory operations as General Manager"
               style={{ display: 'flex', alignItems: 'center', gap: '4px' }}

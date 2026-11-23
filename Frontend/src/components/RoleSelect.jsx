@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams, Link } from 'react-router-dom';
 import { ROLES, getRoleById } from '../roles';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
@@ -61,7 +61,7 @@ export default function RoleSelect() {
     setUsername('');
     setPassword('');
     setMessage(null);
-    navigate('/', { replace: true });
+    navigate('/signin', { replace: true });
   };
 
   const handleLogin = async (e) => {
@@ -77,7 +77,12 @@ export default function RoleSelect() {
     try {
       const res = await login(username.trim(), password.trim());
       const userRole = res?.user?.role || selectedRole?.name;
-      const targetRoute = userRole === 'Admin' ? '/admin' : '/workspace';
+      let targetRoute = '/workspace';
+      if (userRole === 'Admin') {
+        targetRoute = '/admin';
+      } else if (userRole === 'Production Supervisor') {
+        targetRoute = '/supervisor';
+      }
 
       setMessage({
         type: 'success',
@@ -106,15 +111,26 @@ export default function RoleSelect() {
   // Demo bypass for immediate interface exploration
   const handleDemoBypass = () => {
     const isAdmin = selectedRole?.name === 'Admin';
+    const isSupervisor = selectedRole?.name === 'Production Supervisor';
     const demoUser = {
       userId: 1,
-      username: username || (isAdmin ? 'admin.user' : 'general.manager'),
-      name: isAdmin ? 'System Administrator' : 'Rajesh Sharma (GM)',
-      role: selectedRole?.name || (isAdmin ? 'Admin' : 'General Manager'),
+      username:
+        username ||
+        (isAdmin
+          ? 'admin.user'
+          : isSupervisor
+          ? 'supervisor.user'
+          : 'general.manager'),
+      name: isAdmin
+        ? 'System Administrator'
+        : isSupervisor
+        ? 'Suresh Patil (Supervisor)'
+        : 'Rajesh Sharma (GM)',
+      role: selectedRole?.name || (isAdmin ? 'Admin' : isSupervisor ? 'Production Supervisor' : 'General Manager'),
     };
     setUser(demoUser);
     setToken('demo-phase1-token');
-    navigate(isAdmin ? '/admin' : '/workspace');
+    navigate(isAdmin ? '/admin' : isSupervisor ? '/supervisor' : '/workspace');
   };
 
   return (
@@ -240,6 +256,23 @@ export default function RoleSelect() {
       ) : (
         /* VIEW 1: When no role selected */
         <div className="user-type-panel" id="view-role-selection">
+          <div style={{ display: 'flex', justifyContent: 'flex-start', width: '100%', marginBottom: '0.75rem' }}>
+            <Link
+              to="/"
+              style={{
+                fontSize: '0.82rem',
+                color: 'var(--text-muted)',
+                fontWeight: 600,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '4px',
+                textDecoration: 'none',
+              }}
+            >
+              &larr; Back to Home
+            </Link>
+          </div>
+
           <div className="user-type-brand">
             <img 
               src="/prabhat_logo.png" 

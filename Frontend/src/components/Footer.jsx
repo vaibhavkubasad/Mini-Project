@@ -15,8 +15,8 @@ export default function Footer() {
               />
             </Link>
             <p>
-              Prabhat Creations — Garment Manufacturing System. An integrated production
-              floor tracking and priority scheduling system built with a Four-Engine architecture.
+              Prabhat Creations — Garment Manufacturing System. An integrated manufacturing
+              and production tracking platform designed for commercial apparel operations.
             </p>
           </div>
 
@@ -24,26 +24,26 @@ export default function Footer() {
             <h5>Navigation</h5>
             <ul className="footer-links">
               <li><Link to="/">Overview &amp; Home</Link></li>
-              <li><a href="/#features">System Features</a></li>
+              <li><a href="/#features">Key Capabilities</a></li>
               <li><a href="/#workflow">Production Workflow</a></li>
-              <li><Link to="/signin">Role Selection &amp; Sign In</Link></li>
+              <li><Link to="/signin">Staff Sign In</Link></li>
             </ul>
           </div>
 
           <div className="footer-column">
-            <h5>Phase 1 Prototype Info</h5>
+            <h5>Portals &amp; Access</h5>
             <ul className="footer-links">
-              <li><span style={{ color: '#64748b' }}>Status: Phase 1 (Web Interface - E1)</span></li>
-              <li><span style={{ color: '#64748b' }}>Frontend: React &amp; React Router</span></li>
-              <li><span style={{ color: '#64748b' }}>Team: Four-Engine Project Team</span></li>
-              <li><span style={{ color: '#64748b' }}>Next: Phase 2 Database (E2)</span></li>
+              <li><Link to="/signin">General Manager Workspace</Link></li>
+              <li><Link to="/signin">Production Floor Terminal</Link></li>
+              <li><Link to="/signin">Quality Assurance Portal</Link></li>
+              <li><Link to="/signin">System Administration</Link></li>
             </ul>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <span>&copy; {new Date().getFullYear()} Prabhat Creations. All rights reserved.</span>
-          <span>Garment Manufacturing System — Four-Engine Project Team</span>
+          <span>&copy; Prabhat Creations. All rights reserved. Commercial Apparel Manufacturing System.</span>
+          <span>Quality &bull; Precision &bull; Reliability</span>
         </div>
       </div>
     </footer>

@@ -10,7 +10,7 @@ export default function Hero() {
           <div className="hero-copy">
             <div className="hero-badge-wrap">
               <span className="hero-badge-dot"></span>
-              <span>Phase 1 Prototype: Web Interface & Access (E1)</span>
+              <span>Smart Factory Operations &amp; Management Platform</span>
             </div>
 
             <h1 className="hero-title">
@@ -18,81 +18,81 @@ export default function Hero() {
             </h1>
 
             <p className="hero-description">
-              A comprehensive system designed for Prabhat Creations to run the production floor: 
-              it tracks orders and batches, decides which production task goes first, ensures batches 
-              move through stages sequentially, and records precision quality inspections.
+              A modern, end-to-end operational platform built for Prabhat Creations. 
+              Seamlessly manage raw material procurement, track production batches in real time, 
+              orchestrate floor stages, and enforce rigorous quality control from fabric roll to final dispatch.
             </p>
 
             <div className="hero-cta-group">
               <Link to="/signin" className="btn-primary" id="hero-btn-signin">
-                <span>Sign In to System</span>
+                <span>Access System Portal</span>
                 <span aria-hidden="true">&rarr;</span>
               </Link>
               <a href="#workflow" className="btn-outline">
-                <span>Explore Workflow</span>
+                <span>View Production Flow</span>
                 <span aria-hidden="true">&darr;</span>
               </a>
             </div>
 
             <div className="hero-meta-strip">
               <div className="hero-meta-item">
-                <span className="hero-meta-value">4</span>
-                <span className="hero-meta-label">Core Engines (E1-E4)</span>
+                <span className="hero-meta-value">100%</span>
+                <span className="hero-meta-label">Batch Traceability</span>
               </div>
               <div className="hero-meta-item">
                 <span className="hero-meta-value">5</span>
-                <span className="hero-meta-label">Dedicated Staff Roles</span>
+                <span className="hero-meta-label">Department Portals</span>
               </div>
               <div className="hero-meta-item">
                 <span className="hero-meta-value">4</span>
-                <span className="hero-meta-label">Floor Stages (Cut &rarr; Pack)</span>
+                <span className="hero-meta-label">Factory Stages (Cut &rarr; Pack)</span>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Engine Architecture Card */}
+          {/* Right Column: Factory Operations Preview Card */}
           <div className="hero-visual-col" id="architecture">
             <div className="hero-visual-card">
               <div className="hero-visual-header">
                 <div className="hero-visual-title">
-                  <span>Architecture Overview</span>
+                  <span>Factory Control Dashboard</span>
                 </div>
                 <div className="status-live-pill">
                   <span className="live-indicator"></span>
-                  <span>Four-Engine Model</span>
+                  <span>Live Operations</span>
                 </div>
               </div>
 
               <div className="architecture-engines-list">
                 <div className="arch-engine-row">
-                  <div className="arch-engine-code">E1</div>
+                  <div className="arch-engine-code" style={{ background: '#ecfdf5', color: '#059669' }}>📦</div>
                   <div className="arch-engine-info">
-                    <h4>Web Interface (Current Phase)</h4>
-                    <p>Clean landing page, role selection routing, forms, and client validation.</p>
+                    <h4>Procurement &amp; Material Verification</h4>
+                    <p>Track supplier orders, inspect incoming fabrics, and verify raw stock availability.</p>
                   </div>
                 </div>
 
                 <div className="arch-engine-row">
-                  <div className="arch-engine-code">E2</div>
+                  <div className="arch-engine-code" style={{ background: '#eff6ff', color: '#2563eb' }}>📋</div>
                   <div className="arch-engine-info">
-                    <h4>Database Management System</h4>
-                    <p>Relational tables (Orders, Batches, Stages, Materials, Inspections) with SQL transactions.</p>
+                    <h4>Master Production Planning</h4>
+                    <p>Automate capacity checks and schedule production plans with verified raw materials.</p>
                   </div>
                 </div>
 
                 <div className="arch-engine-row">
-                  <div className="arch-engine-code">E3</div>
+                  <div className="arch-engine-code" style={{ background: '#fef3c7', color: '#d97706' }}>⚙️</div>
                   <div className="arch-engine-info">
-                    <h4>Production Logic &amp; Scheduling</h4>
-                    <p>Binary heap priority queue ranking tasks by due date and material availability.</p>
+                    <h4>Floor Stage Orchestration</h4>
+                    <p>Guide batches sequentially through Cutting, Stitching, Finishing, and Packing.</p>
                   </div>
                 </div>
 
                 <div className="arch-engine-row">
-                  <div className="arch-engine-code">E4</div>
+                  <div className="arch-engine-code" style={{ background: '#fdf4ff', color: '#9333ea' }}>🔍</div>
                   <div className="arch-engine-info">
-                    <h4>Workflow Coordination &amp; Control</h4>
-                    <p>Dependency graph, state machine, and concurrency locks preventing race conditions.</p>
+                    <h4>Quality Control &amp; Dispatch</h4>
+                    <p>Log inspection counts, manage rework cycles, and authorize retail-ready dispatch.</p>
                   </div>
                 </div>
               </div>

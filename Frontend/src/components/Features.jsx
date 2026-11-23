@@ -3,28 +3,28 @@ import React from 'react';
 export default function Features() {
   const features = [
     {
-      engine: "E1 & E2",
+      category: "Order Management",
       icon: "📋",
-      title: "Order & Batch Tracking",
-      description: "Groups incoming customer garment orders into structured production batches, tracking exact quantities, fabric specs, and delivery deadlines from day one."
+      title: "Batch & Order Tracking",
+      description: "Convert incoming customer garment orders into structured production batches, tracking exact quantities, fabric specifications, and delivery deadlines from day one."
     },
     {
-      engine: "E3",
+      category: "Resource Planning",
       icon: "⚡",
-      title: "Priority Scheduling Engine",
-      description: "Uses a binary heap priority queue to rank tasks so urgent orders take precedence, automatically checking fabric and trim stock before dispatching tasks to the floor."
+      title: "Smart Production Scheduling",
+      description: "Intelligently sequence manufacturing tasks based on order priority and customer due dates, automatically verifying raw material availability before floor release."
     },
     {
-      engine: "E4",
+      category: "Shop Floor Control",
       icon: "🔒",
-      title: "Workflow Coordination & Locks",
-      description: "Enforces strict prerequisite graphs so batches cannot bypass stages (Cutting → Stitching → Finishing → Packing) with mutual exclusion locks to prevent concurrent edits."
+      title: "Governed Stage Progression",
+      description: "Enforce strict prerequisite workflows so batches advance sequentially through Cutting, Stitching, Finishing, and Packing without skipped operations."
     },
     {
-      engine: "E2 & E5",
+      category: "Quality Assurance",
       icon: "🔍",
-      title: "Quality Inspections & Audits",
-      description: "Captures passed, rejected, and reworked quantities per batch with strict mathematical validation ensuring quantities stay non-negative and within batch totals."
+      title: "Precision Quality Audits",
+      description: "Capture passed, rejected, and reworked quantities per batch with real-time inspection logging and strict reconciliation against total batch quantities."
     }
   ];
 
@@ -32,11 +32,11 @@ export default function Features() {
     <section className="features-section" id="features">
       <div className="container">
         <div className="section-header">
-          <span className="section-tag">System Capabilities</span>
-          <h2 className="section-title">What the System Does</h2>
+          <span className="section-tag">Platform Capabilities</span>
+          <h2 className="section-title">Engineered for Garment Manufacturing</h2>
           <p className="section-subtitle">
-            Engineered specifically to solve real manufacturing bottlenecks on the garment factory floor,
-            unifying production planning, execution, and quality control.
+            Designed specifically to eliminate bottlenecks, prevent material shortages, 
+            and bring complete digital transparency to every step of the apparel production lifecycle.
           </p>
         </div>
 
@@ -46,7 +46,7 @@ export default function Features() {
               <div className="feature-icon-box">{feature.icon}</div>
               <h3>{feature.title}</h3>
               <p>{feature.description}</p>
-              <span className="feature-engine-badge">Engine: {feature.engine}</span>
+              <span className="feature-engine-badge">{feature.category}</span>
             </div>
           ))}
         </div>

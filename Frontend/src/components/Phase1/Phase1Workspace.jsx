@@ -140,6 +140,14 @@ export default function Phase1Workspace() {
           </div>
 
           <div className="workspace-user-bar">
+            <button
+              className="btn-table-action"
+              onClick={() => navigate('/supervisor')}
+              style={{ display: 'flex', alignItems: 'center', gap: '4px' }}
+              title="Inspect Floor Supervisor Operations"
+            >
+              <span>⚙️ Floor Terminal</span>
+            </button>
             {user?.role === 'Admin' && (
               <button
                 className="btn-table-action"
@@ -296,9 +304,9 @@ export default function Phase1Workspace() {
             {/* Visual Workflow Flow */}
             <div className="workflow-stepper-card">
               <div className="workflow-stepper-header">
-                <h3>🏭 Phase 1 End-to-End Manufacturing Workflow (E1 & E3)</h3>
+                <h3>🏭 End-to-End Manufacturing Flow</h3>
                 <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                  Role Responsibility: General Manager
+                  General Manager — Procurement to Production Release
                 </span>
               </div>
 
@@ -316,7 +324,7 @@ export default function Phase1Workspace() {
                 <div className={`workflow-step-item ${orders.length > 0 ? 'active' : ''}`}>
                   <div className="step-num">2</div>
                   <div className="step-text">
-                    <h4>Material Order (US-03)</h4>
+                    <h4>Material Order</h4>
                     <p>Pending &rarr; Ordered</p>
                   </div>
                 </div>
@@ -336,7 +344,7 @@ export default function Phase1Workspace() {
                 <div className={`workflow-step-item ${verifiedOrdersCount > 0 ? 'active' : ''}`}>
                   <div className="step-num">4</div>
                   <div className="step-text">
-                    <h4>GM Verification (US-04)</h4>
+                    <h4>GM Verification</h4>
                     <p>Atomic stock update</p>
                   </div>
                 </div>
@@ -346,7 +354,7 @@ export default function Phase1Workspace() {
                 <div className={`workflow-step-item ${plans.length > 0 ? 'active' : ''}`}>
                   <div className="step-num">5</div>
                   <div className="step-text">
-                    <h4>Production Plan (US-05)</h4>
+                    <h4>Production Plan</h4>
                     <p>Material readiness check</p>
                   </div>
                 </div>
@@ -863,12 +871,17 @@ export default function Phase1Workspace() {
                         <td>{p.creator?.name || 'General Manager'}</td>
                         <td>
                           {p.batches && p.batches.length > 0 ? (
-                            <span style={{ fontSize: '0.8rem', fontWeight: 600 }}>
-                              {p.batches.length} batch(es) generated
-                            </span>
+                            <div>
+                              <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#0369a1' }}>
+                                {p.batches.reduce((sum, b) => sum + (b.quantity || 0), 0)} units across {p.batches.length} batch(es)
+                              </div>
+                              <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                                {p.batches.filter((b) => b.status === 'Completed').reduce((sum, b) => sum + (b.quantity || 0), 0)} units ready for QC &bull; {p.batches.filter((b) => b.status === 'In Production').length} active on floor
+                              </div>
+                            </div>
                           ) : (
                             <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                              Ready for Supervisor
+                              Ready for Supervisor to batch
                             </span>
                           )}
                         </td>
