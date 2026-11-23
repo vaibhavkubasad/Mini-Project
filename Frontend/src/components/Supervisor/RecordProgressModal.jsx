@@ -63,7 +63,7 @@ export default function RecordProgressModal({ batch, onClose, onSuccess }) {
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-container" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <h3>📦 Update Processed Goods / Record Daily Output (US-08)</h3>
+          <h3>📦 Update Processed Goods / Record Daily Output</h3>
           <button className="btn-modal-close" onClick={onClose}>
             &times;
           </button>

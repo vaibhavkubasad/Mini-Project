@@ -140,24 +140,6 @@ export default function Phase1Workspace() {
           </div>
 
           <div className="workspace-user-bar">
-            <button
-              className="btn-table-action"
-              onClick={() => navigate('/supervisor')}
-              style={{ display: 'flex', alignItems: 'center', gap: '4px' }}
-              title="Inspect Floor Supervisor Operations"
-            >
-              <span>⚙️ Floor Terminal</span>
-            </button>
-            {user?.role === 'Admin' && (
-              <button
-                className="btn-table-action"
-                onClick={() => navigate('/admin')}
-                style={{ display: 'flex', alignItems: 'center', gap: '4px' }}
-                title="Return to Admin Governance Center"
-              >
-                <span>🛡️ Admin Center</span>
-              </button>
-            )}
             <div className="user-badge-pill">
               <span>👤 <strong>{user?.name || 'General Manager'}</strong></span>
               <span className="user-role-tag">{user?.role || 'General Manager'}</span>
@@ -168,9 +150,9 @@ export default function Phase1Workspace() {
                 logout();
                 navigate('/');
               }}
-              title="Switch user or sign out"
+              title="Sign out"
             >
-              Sign Out / Switch Role
+              Sign Out
             </button>
           </div>
         </div>
@@ -189,7 +171,7 @@ export default function Phase1Workspace() {
             className={`workspace-tab-btn ${activeTab === 'orders' ? 'active' : ''}`}
             onClick={() => setActiveTab('orders')}
           >
-            <span>📦 Material Orders (US-03/04)</span>
+            <span>📦 Material Orders</span>
             <span className="tab-badge">{orders.length}</span>
           </button>
           <button
@@ -210,7 +192,7 @@ export default function Phase1Workspace() {
             className={`workspace-tab-btn ${activeTab === 'production' ? 'active' : ''}`}
             onClick={() => setActiveTab('production')}
           >
-            <span>📋 Production Plans (US-05)</span>
+            <span>📋 Production Plans</span>
             <span className="tab-badge">{plans.length}</span>
           </button>
         </div>
@@ -490,7 +472,7 @@ export default function Phase1Workspace() {
             <div className="view-header">
               <div className="view-title-group">
                 <h2>Raw Material Orders (Procurement)</h2>
-                <p>US-03: Create multi-item orders &bull; US-04: Delivery receipt & General Manager verification.</p>
+                <p>Create multi-item procurement orders, record delivery receipts, and verify stock additions.</p>
               </div>
               <div className="view-actions-group">
                 <button
@@ -637,7 +619,7 @@ export default function Phase1Workspace() {
             <div className="view-header">
               <div className="view-title-group">
                 <h2>Raw Materials & Live Inventory</h2>
-                <p>US-04: Inventory automatically reflects General Manager verified receipts.</p>
+                <p>Inventory automatically reflects General Manager verified receipts.</p>
               </div>
               <div className="view-actions-group">
                 <button
@@ -808,7 +790,7 @@ export default function Phase1Workspace() {
           <div>
             <div className="view-header">
               <div className="view-title-group">
-                <h2>Master Production Plans (US-05)</h2>
+                <h2>Master Production Plans</h2>
                 <p>Created by General Manager with Material Readiness Check &bull; Available for Phase 2 Batches.</p>
               </div>
               <div className="view-actions-group">

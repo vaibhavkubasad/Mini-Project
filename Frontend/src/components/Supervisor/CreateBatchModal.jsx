@@ -74,7 +74,7 @@ export default function CreateBatchModal({
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-container" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <h3>⚙️ Generate Production Batch (US-06)</h3>
+          <h3>⚙️ Generate Production Batch</h3>
           <button className="btn-modal-close" onClick={onClose}>
             &times;
           </button>

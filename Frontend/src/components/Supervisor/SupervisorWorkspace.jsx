@@ -133,7 +133,7 @@ export default function SupervisorWorkspace() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <strong style={{ fontSize: '1.05rem', color: 'var(--text)' }}>Prabhat Creations</strong>
                 <span className="brand-badge" style={{ backgroundColor: '#e0f2fe', color: '#0369a1' }}>
-                  Floor Operations Terminal
+                  Production Floor
                 </span>
               </div>
               <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
@@ -143,17 +143,6 @@ export default function SupervisorWorkspace() {
           </div>
 
           <div className="workspace-user-bar">
-            {user?.role === 'Admin' && (
-              <button
-                className="btn-table-action"
-                onClick={() => navigate('/admin')}
-                style={{ display: 'flex', alignItems: 'center', gap: '4px' }}
-                title="Return to Admin Governance Center"
-              >
-                <span>🛡️ Admin Center</span>
-              </button>
-            )}
-
             <div className="supervisor-badge-pill">
               <span>👤 <strong>{user?.name || 'Production Supervisor'}</strong></span>
               <span className="supervisor-role-tag">Supervisor</span>
@@ -165,9 +154,9 @@ export default function SupervisorWorkspace() {
                 logout();
                 navigate('/signin');
               }}
-              title="Sign out or switch user"
+              title="Sign out"
             >
-              Sign Out / Switch Role
+              Sign Out
             </button>
           </div>
         </div>
@@ -564,7 +553,7 @@ export default function SupervisorWorkspace() {
           <div>
             <div className="view-header">
               <div className="view-title-group">
-                <h2>Batch Execution &amp; Stage Supervision (US-07 &bull; US-08)</h2>
+                <h2>Batch Execution &amp; Stage Supervision</h2>
                 <p>Supervise each stage (Cutting &rarr; Stitching &rarr; Embroidery &rarr; Finishing) and report processed output.</p>
               </div>
               <div className="view-actions-group">
