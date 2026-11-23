@@ -91,7 +91,7 @@ export default function Phase1Workspace() {
     }
   };
 
-  // Handle General Manager Order Verification (US-04)
+  // Handle General Manager Order Verification
   const handleVerifyOrder = async (orderId) => {
     try {
       await api.materialOrders.verify(orderId);
@@ -465,7 +465,7 @@ export default function Phase1Workspace() {
         )}
 
         {/* =========================================================================
-            TAB 2: MATERIAL ORDERS (US-03, US-04)
+            TAB 2: MATERIAL ORDERS
            ========================================================================= */}
         {activeTab === 'orders' && (
           <div>
@@ -612,7 +612,7 @@ export default function Phase1Workspace() {
         )}
 
         {/* =========================================================================
-            TAB 3: RAW MATERIALS & INVENTORY (US-04)
+            TAB 3: RAW MATERIALS & INVENTORY
            ========================================================================= */}
         {activeTab === 'inventory' && (
           <div>
@@ -784,7 +784,7 @@ export default function Phase1Workspace() {
         )}
 
         {/* =========================================================================
-            TAB 5: PRODUCTION PLANS (US-05)
+            TAB 5: PRODUCTION PLANS
            ========================================================================= */}
         {activeTab === 'production' && (
           <div>

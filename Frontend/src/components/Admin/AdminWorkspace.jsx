@@ -371,7 +371,7 @@ export default function AdminWorkspace() {
         )}
 
         {/* =========================================================================
-            TAB 2: EMPLOYEES & USERS (US-02 User Management & Role Assignment)
+            TAB 2: EMPLOYEES & USERS (User Management & Role Assignment)
            ========================================================================= */}
         {activeTab === 'employees' && (
           <div>

@@ -67,7 +67,7 @@ export default function SupervisorWorkspace() {
     loadData();
   }, [loadData]);
 
-  // Handle Offer Next Batch (US-18)
+  // Handle Offer Next Batch
   const handleOfferNextBatch = async (stageName) => {
     try {
       const res = await api.stages.offerNextBatch(stageName);
@@ -547,7 +547,7 @@ export default function SupervisorWorkspace() {
         )}
 
         {/* =========================================================================
-            TAB 3: ACTIVE BATCHES & STAGE SUPERVISION (US-07 & US-08)
+            TAB 3: ACTIVE BATCHES & STAGE SUPERVISION
            ========================================================================= */}
         {activeTab === 'batches' && (
           <div>
@@ -702,13 +702,13 @@ export default function SupervisorWorkspace() {
         )}
 
         {/* =========================================================================
-            TAB 4: WORKSTATION QUEUES & STATION DISPATCH (US-16 & US-18)
+            TAB 4: WORKSTATION QUEUES & STATION DISPATCH
            ========================================================================= */}
         {activeTab === 'queues' && (
           <div>
             <div className="view-header">
               <div className="view-title-group">
-                <h2>Workstation Queues &amp; Station Dispatch (US-16 &bull; US-18)</h2>
+                <h2>Workstation Queues &amp; Station Dispatch</h2>
                 <p>FIFO queues of waiting eligible batches. Claim and advance the next batch when a workstation becomes free.</p>
               </div>
               <div className="view-actions-group">
