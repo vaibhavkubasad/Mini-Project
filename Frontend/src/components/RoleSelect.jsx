@@ -109,28 +109,40 @@ export default function RoleSelect() {
   };
 
   // Demo bypass for immediate interface exploration
-  const handleDemoBypass = () => {
+  const handleDemoBypass = async () => {
     const isAdmin = selectedRole?.name === 'Admin';
     const isSupervisor = selectedRole?.name === 'Production Supervisor';
-    const demoUser = {
-      userId: 1,
-      username:
-        username ||
-        (isAdmin
-          ? 'admin.user'
+    const defaultUsername = isAdmin
+      ? 'admin'
+      : isSupervisor
+      ? 'production.supervisor'
+      : 'general.manager';
+
+    try {
+      const res = await login(defaultUsername, 'factory123');
+      const userRole = res?.user?.role || selectedRole?.name;
+      const targetRoute =
+        userRole === 'Admin'
+          ? '/admin'
+          : userRole === 'Production Supervisor'
+          ? '/supervisor'
+          : '/workspace';
+      navigate(targetRoute);
+    } catch {
+      const demoUser = {
+        userId: isAdmin ? 10 : isSupervisor ? 13 : 11,
+        username: defaultUsername,
+        name: isAdmin
+          ? 'System Administrator'
           : isSupervisor
-          ? 'supervisor.user'
-          : 'general.manager'),
-      name: isAdmin
-        ? 'System Administrator'
-        : isSupervisor
-        ? 'Suresh Patil (Supervisor)'
-        : 'Rajesh Sharma (GM)',
-      role: selectedRole?.name || (isAdmin ? 'Admin' : isSupervisor ? 'Production Supervisor' : 'General Manager'),
-    };
-    setUser(demoUser);
-    setToken('demo-phase1-token');
-    navigate(isAdmin ? '/admin' : isSupervisor ? '/supervisor' : '/workspace');
+          ? 'Suresh Patil (Supervisor)'
+          : 'Rajesh Sharma (GM)',
+        role: selectedRole?.name || (isAdmin ? 'Admin' : isSupervisor ? 'Production Supervisor' : 'General Manager'),
+      };
+      setUser(demoUser);
+      setToken('demo-phase1-token');
+      navigate(isAdmin ? '/admin' : isSupervisor ? '/supervisor' : '/workspace');
+    }
   };
 
   return (
