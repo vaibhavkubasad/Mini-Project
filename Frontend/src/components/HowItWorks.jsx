@@ -41,7 +41,7 @@ export default function HowItWorks() {
           <span className="section-tag">Factory Lifecycle</span>
           <h2 className="section-title">How It Works: Order to Packing Flow</h2>
           <p className="section-subtitle">
-            Every batch strictly advances through governed sequential stages under E4 state-machine validation.
+            From fabric procurement to finished garment dispatch, every batch follows a standardized, quality-assured manufacturing workflow.
           </p>
         </div>
 

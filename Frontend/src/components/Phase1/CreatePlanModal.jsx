@@ -74,7 +74,7 @@ export default function CreatePlanModal({
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-container" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <h3>📋 Create Master Production Plan (US-05)</h3>
+          <h3>📋 Create Master Production Plan</h3>
           <button className="btn-modal-close" onClick={onClose}>
             &times;
           </button>

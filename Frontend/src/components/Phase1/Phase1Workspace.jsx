@@ -91,7 +91,7 @@ export default function Phase1Workspace() {
     }
   };
 
-  // Handle General Manager Order Verification (US-04)
+  // Handle General Manager Order Verification
   const handleVerifyOrder = async (orderId) => {
     try {
       await api.materialOrders.verify(orderId);
@@ -140,16 +140,6 @@ export default function Phase1Workspace() {
           </div>
 
           <div className="workspace-user-bar">
-            {user?.role === 'Admin' && (
-              <button
-                className="btn-table-action"
-                onClick={() => navigate('/admin')}
-                style={{ display: 'flex', alignItems: 'center', gap: '4px' }}
-                title="Return to Admin Governance Center"
-              >
-                <span>🛡️ Admin Center</span>
-              </button>
-            )}
             <div className="user-badge-pill">
               <span>👤 <strong>{user?.name || 'General Manager'}</strong></span>
               <span className="user-role-tag">{user?.role || 'General Manager'}</span>
@@ -160,9 +150,9 @@ export default function Phase1Workspace() {
                 logout();
                 navigate('/');
               }}
-              title="Switch user or sign out"
+              title="Sign out"
             >
-              Sign Out / Switch Role
+              Sign Out
             </button>
           </div>
         </div>
@@ -181,7 +171,7 @@ export default function Phase1Workspace() {
             className={`workspace-tab-btn ${activeTab === 'orders' ? 'active' : ''}`}
             onClick={() => setActiveTab('orders')}
           >
-            <span>📦 Material Orders (US-03/04)</span>
+            <span>📦 Material Orders</span>
             <span className="tab-badge">{orders.length}</span>
           </button>
           <button
@@ -202,7 +192,7 @@ export default function Phase1Workspace() {
             className={`workspace-tab-btn ${activeTab === 'production' ? 'active' : ''}`}
             onClick={() => setActiveTab('production')}
           >
-            <span>📋 Production Plans (US-05)</span>
+            <span>📋 Production Plans</span>
             <span className="tab-badge">{plans.length}</span>
           </button>
         </div>
@@ -296,9 +286,9 @@ export default function Phase1Workspace() {
             {/* Visual Workflow Flow */}
             <div className="workflow-stepper-card">
               <div className="workflow-stepper-header">
-                <h3>🏭 Phase 1 End-to-End Manufacturing Workflow (E1 & E3)</h3>
+                <h3>🏭 End-to-End Manufacturing Flow</h3>
                 <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                  Role Responsibility: General Manager
+                  General Manager — Procurement to Production Release
                 </span>
               </div>
 
@@ -316,7 +306,7 @@ export default function Phase1Workspace() {
                 <div className={`workflow-step-item ${orders.length > 0 ? 'active' : ''}`}>
                   <div className="step-num">2</div>
                   <div className="step-text">
-                    <h4>Material Order (US-03)</h4>
+                    <h4>Material Order</h4>
                     <p>Pending &rarr; Ordered</p>
                   </div>
                 </div>
@@ -336,7 +326,7 @@ export default function Phase1Workspace() {
                 <div className={`workflow-step-item ${verifiedOrdersCount > 0 ? 'active' : ''}`}>
                   <div className="step-num">4</div>
                   <div className="step-text">
-                    <h4>GM Verification (US-04)</h4>
+                    <h4>GM Verification</h4>
                     <p>Atomic stock update</p>
                   </div>
                 </div>
@@ -346,7 +336,7 @@ export default function Phase1Workspace() {
                 <div className={`workflow-step-item ${plans.length > 0 ? 'active' : ''}`}>
                   <div className="step-num">5</div>
                   <div className="step-text">
-                    <h4>Production Plan (US-05)</h4>
+                    <h4>Production Plan</h4>
                     <p>Material readiness check</p>
                   </div>
                 </div>
@@ -475,14 +465,14 @@ export default function Phase1Workspace() {
         )}
 
         {/* =========================================================================
-            TAB 2: MATERIAL ORDERS (US-03, US-04)
+            TAB 2: MATERIAL ORDERS
            ========================================================================= */}
         {activeTab === 'orders' && (
           <div>
             <div className="view-header">
               <div className="view-title-group">
                 <h2>Raw Material Orders (Procurement)</h2>
-                <p>US-03: Create multi-item orders &bull; US-04: Delivery receipt & General Manager verification.</p>
+                <p>Create multi-item procurement orders, record delivery receipts, and verify stock additions.</p>
               </div>
               <div className="view-actions-group">
                 <button
@@ -622,14 +612,14 @@ export default function Phase1Workspace() {
         )}
 
         {/* =========================================================================
-            TAB 3: RAW MATERIALS & INVENTORY (US-04)
+            TAB 3: RAW MATERIALS & INVENTORY
            ========================================================================= */}
         {activeTab === 'inventory' && (
           <div>
             <div className="view-header">
               <div className="view-title-group">
                 <h2>Raw Materials & Live Inventory</h2>
-                <p>US-04: Inventory automatically reflects General Manager verified receipts.</p>
+                <p>Inventory automatically reflects General Manager verified receipts.</p>
               </div>
               <div className="view-actions-group">
                 <button
@@ -794,13 +784,13 @@ export default function Phase1Workspace() {
         )}
 
         {/* =========================================================================
-            TAB 5: PRODUCTION PLANS (US-05)
+            TAB 5: PRODUCTION PLANS
            ========================================================================= */}
         {activeTab === 'production' && (
           <div>
             <div className="view-header">
               <div className="view-title-group">
-                <h2>Master Production Plans (US-05)</h2>
+                <h2>Master Production Plans</h2>
                 <p>Created by General Manager with Material Readiness Check &bull; Available for Phase 2 Batches.</p>
               </div>
               <div className="view-actions-group">
@@ -863,12 +853,17 @@ export default function Phase1Workspace() {
                         <td>{p.creator?.name || 'General Manager'}</td>
                         <td>
                           {p.batches && p.batches.length > 0 ? (
-                            <span style={{ fontSize: '0.8rem', fontWeight: 600 }}>
-                              {p.batches.length} batch(es) generated
-                            </span>
+                            <div>
+                              <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#0369a1' }}>
+                                {p.batches.reduce((sum, b) => sum + (b.quantity || 0), 0)} units across {p.batches.length} batch(es)
+                              </div>
+                              <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                                {p.batches.filter((b) => b.status === 'Completed').reduce((sum, b) => sum + (b.quantity || 0), 0)} units ready for QC &bull; {p.batches.filter((b) => b.status === 'In Production').length} active on floor
+                              </div>
+                            </div>
                           ) : (
                             <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                              Ready for Supervisor
+                              Ready for Supervisor to batch
                             </span>
                           )}
                         </td>

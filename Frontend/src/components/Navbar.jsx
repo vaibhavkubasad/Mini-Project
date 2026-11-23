@@ -41,13 +41,10 @@ export default function Navbar() {
                 Overview
               </a>
               <a href="#features" className="nav-link" onClick={() => handleNavClick('features')}>
-                What It Does
+                Key Features
               </a>
               <a href="#workflow" className="nav-link" onClick={() => handleNavClick('workflow')}>
                 How It Works
-              </a>
-              <a href="#architecture" className="nav-link" onClick={() => handleNavClick('architecture')}>
-                The 4 Engines
               </a>
             </>
           ) : (
@@ -56,7 +53,7 @@ export default function Navbar() {
                 Home Overview
               </Link>
               <Link to="/signin" className="nav-link">
-                Role Directory
+                Staff Sign In
               </Link>
             </>
           )}

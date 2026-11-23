@@ -77,7 +77,7 @@ export const api = {
     create: (productData) => request('/products', { method: 'POST', body: JSON.stringify(productData) }),
   },
 
-  // Material Orders (Procurement - US-03, US-04)
+  // Material Orders (Procurement)
   materialOrders: {
     list: (params = {}) => {
       const query = new URLSearchParams(params).toString();
@@ -90,7 +90,7 @@ export const api = {
     verify: (id) => request(`/material-orders/${id}/verify`, { method: 'POST' }),
   },
 
-  // Production Plans (US-05)
+  // Production Plans
   productionPlans: {
     list: (params = {}) => {
       const query = new URLSearchParams(params).toString();
@@ -100,7 +100,7 @@ export const api = {
     create: (planData) => request('/production-plans', { method: 'POST', body: JSON.stringify(planData) }),
   },
 
-  // Batches (Phase 2 - US-06, US-07, US-08)
+  // Batches (Floor Production)
   batches: {
     list: (params = {}) => {
       const query = new URLSearchParams(params).toString();
@@ -114,7 +114,7 @@ export const api = {
       request(`/batches/${batchId}/stages/${stageId}/progress`, { method: 'POST', body: JSON.stringify(progressData) }),
   },
 
-  // Stage Queues & Allocation (Phase 2 - US-16, US-18)
+  // Stage Queues & Allocation
   stages: {
     getQueue: (stageName) => request(`/stages/${stageName}/queue`),
     offerNextBatch: (stageName) => request(`/stages/${stageName}/next-batch`, { method: 'POST' }),

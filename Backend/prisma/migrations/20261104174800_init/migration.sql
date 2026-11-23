@@ -8,7 +8,7 @@ CREATE TABLE "SUPPLIER" (
     "contact_no" TEXT NOT NULL,
     "email" TEXT NOT NULL,
     "address" TEXT NOT NULL,
-
+    
     CONSTRAINT "SUPPLIER_pkey" PRIMARY KEY ("supplier_id")
 );
 

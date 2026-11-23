@@ -145,25 +145,16 @@ export default function AdminWorkspace() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <strong style={{ fontSize: '1.05rem', color: 'var(--text)' }}>Prabhat Creations</strong>
                 <span className="brand-badge" style={{ backgroundColor: '#fef3c7', color: '#b45309' }}>
-                  Admin Governance Center
+                  Admin Portal
                 </span>
               </div>
               <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                System Administration &bull; User Management, Role Assignment & Whole Work Supervision
+                System Administration &bull; User Management &amp; Factory Supervision
               </div>
             </div>
           </div>
 
           <div className="workspace-user-bar">
-            <button
-              className="btn-table-action"
-              onClick={() => navigate('/workspace')}
-              title="Inspect factory operations as General Manager"
-              style={{ display: 'flex', alignItems: 'center', gap: '4px' }}
-            >
-              <span>🏭 Open GM Workspace</span>
-            </button>
-
             <div className="admin-badge-pill">
               <span>🛡️ <strong>{user?.name || 'Administrator'}</strong></span>
               <span className="admin-role-tag">Admin</span>
@@ -175,7 +166,7 @@ export default function AdminWorkspace() {
                 logout();
                 navigate('/');
               }}
-              title="Sign out or switch user"
+              title="Sign out"
             >
               Sign Out
             </button>
@@ -196,7 +187,7 @@ export default function AdminWorkspace() {
             className={`workspace-tab-btn ${activeTab === 'employees' ? 'active' : ''}`}
             onClick={() => setActiveTab('employees')}
           >
-            <span>👥 Employees & Users (US-02)</span>
+            <span>👥 Employees & Users</span>
             <span className="tab-badge">{employees.length}</span>
           </button>
           <button
@@ -380,13 +371,13 @@ export default function AdminWorkspace() {
         )}
 
         {/* =========================================================================
-            TAB 2: EMPLOYEES & USERS (US-02 User Management & Role Assignment)
+            TAB 2: EMPLOYEES & USERS (User Management & Role Assignment)
            ========================================================================= */}
         {activeTab === 'employees' && (
           <div>
             <div className="view-header">
               <div className="view-title-group">
-                <h2>Workforce & Employee Directory (US-02)</h2>
+                <h2>Workforce & Employee Directory</h2>
                 <p>Register new factory personnel, assign operational roles, and manage access privileges.</p>
               </div>
               <div className="view-actions-group">
