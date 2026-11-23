@@ -47,9 +47,9 @@ export async function authenticate(req: Request, res: Response, next: NextFuncti
     }
 
     req.user = {
-      userId: 10,
-      username: "admin",
-      name: "System Administrator",
+      userId: 16,
+      username: "prabhatjain",
+      name: "Prabhat Jain",
       role: ROLES.ADMIN,
     };
     return next();

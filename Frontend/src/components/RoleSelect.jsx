@@ -38,8 +38,13 @@ export default function RoleSelect() {
       const found = getRoleById(routeRoleParam);
       if (found) {
         setSelectedRole(found);
-        setUsername(found.name.toLowerCase().replace(/\s+/g, '.'));
-        setPassword('factory123');
+        if (found.name === 'Admin') {
+          setUsername('prabhatjain');
+          setPassword('Prabhat@123');
+        } else {
+          setUsername(found.name.toLowerCase().replace(/\s+/g, '.'));
+          setPassword('factory123');
+        }
         setMessage(null);
       }
     } else {
@@ -50,8 +55,13 @@ export default function RoleSelect() {
 
   const handleSelectRole = (roleItem) => {
     setSelectedRole(roleItem);
-    setUsername(roleItem.name.toLowerCase().replace(/\s+/g, '.'));
-    setPassword('factory123');
+    if (roleItem.name === 'Admin') {
+      setUsername('prabhatjain');
+      setPassword('Prabhat@123');
+    } else {
+      setUsername(roleItem.name.toLowerCase().replace(/\s+/g, '.'));
+      setPassword('factory123');
+    }
     setMessage(null);
     navigate(`/login/${roleItem.id}`, { replace: true });
   };
@@ -102,8 +112,13 @@ export default function RoleSelect() {
 
   const handlePrefill = () => {
     if (selectedRole) {
-      setUsername(selectedRole.name.toLowerCase().replace(/\s+/g, '.'));
-      setPassword('factory123');
+      if (selectedRole.name === 'Admin') {
+        setUsername('prabhatjain');
+        setPassword('Prabhat@123');
+      } else {
+        setUsername(selectedRole.name.toLowerCase().replace(/\s+/g, '.'));
+        setPassword('factory123');
+      }
       setMessage(null);
     }
   };
@@ -113,13 +128,14 @@ export default function RoleSelect() {
     const isAdmin = selectedRole?.name === 'Admin';
     const isSupervisor = selectedRole?.name === 'Production Supervisor';
     const defaultUsername = isAdmin
-      ? 'admin'
+      ? 'prabhatjain'
       : isSupervisor
       ? 'production.supervisor'
       : 'general.manager';
+    const defaultPassword = isAdmin ? 'Prabhat@123' : 'factory123';
 
     try {
-      const res = await login(defaultUsername, 'factory123');
+      const res = await login(defaultUsername, defaultPassword);
       const userRole = res?.user?.role || selectedRole?.name;
       const targetRoute =
         userRole === 'Admin'
@@ -130,10 +146,10 @@ export default function RoleSelect() {
       navigate(targetRoute);
     } catch {
       const demoUser = {
-        userId: isAdmin ? 10 : isSupervisor ? 13 : 11,
+        userId: isAdmin ? 16 : isSupervisor ? 13 : 11,
         username: defaultUsername,
         name: isAdmin
-          ? 'System Administrator'
+          ? 'Prabhat Jain'
           : isSupervisor
           ? 'Suresh Patil (Supervisor)'
           : 'Rajesh Sharma (GM)',
