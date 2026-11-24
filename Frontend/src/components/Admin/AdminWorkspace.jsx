@@ -10,8 +10,6 @@ import CreateEmployeeModal from './CreateEmployeeModal';
 import EditEmployeeModal from './EditEmployeeModal';
 import CreateRoleModal from './CreateRoleModal';
 import CreateSupplierModal from '../Phase1/CreateSupplierModal';
-import CreateProductModal from '../Phase1/CreateProductModal';
-import CreateMaterialModal from '../Phase1/CreateMaterialModal';
 
 export default function AdminWorkspace() {
   const { user, logout } = useAuth();
@@ -48,8 +46,6 @@ export default function AdminWorkspace() {
     editEmployee: null, // holds employee object
     createRole: false,
     createSupplier: false,
-    createProduct: false,
-    createMaterial: false,
   });
 
   // Notification Banner
@@ -257,12 +253,6 @@ export default function AdminWorkspace() {
                   onClick={() => setModalOpen({ ...modalOpen, createSupplier: true })}
                 >
                   + Add Supplier
-                </button>
-                <button
-                  className="btn-secondary-action"
-                  onClick={() => setModalOpen({ ...modalOpen, createProduct: true })}
-                >
-                  + Add Product
                 </button>
               </div>
             </div>
@@ -629,21 +619,7 @@ export default function AdminWorkspace() {
             <div className="view-header">
               <div className="view-title-group">
                 <h2>Manufacturing Catalog & Raw Materials</h2>
-                <p>Register apparel designs for production planning and raw fabrics for procurement.</p>
-              </div>
-              <div className="view-actions-group">
-                <button
-                  className="btn-primary-action"
-                  onClick={() => setModalOpen({ ...modalOpen, createProduct: true })}
-                >
-                  + Add Garment Product
-                </button>
-                <button
-                  className="btn-secondary-action"
-                  onClick={() => setModalOpen({ ...modalOpen, createMaterial: true })}
-                >
-                  + Register Raw Material
-                </button>
+                <p>Supervisory overview of manufacturing products and raw materials registered by the General Manager.</p>
               </div>
             </div>
 
@@ -689,14 +665,7 @@ export default function AdminWorkspace() {
                           <div className="empty-state">
                             <div className="empty-state-icon">👔</div>
                             <h4>No Products in Catalog</h4>
-                            <p>Add garments (shirts, trousers, jackets) to enable master production planning.</p>
-                            <button
-                              className="btn-primary-action"
-                              style={{ margin: '0 auto' }}
-                              onClick={() => setModalOpen({ ...modalOpen, createProduct: true })}
-                            >
-                              + Add Garment Product
-                            </button>
+                            <p>Garments can be added by the General Manager in the production planning workspace.</p>
                           </div>
                         </td>
                       </tr>
@@ -757,14 +726,7 @@ export default function AdminWorkspace() {
                           <div className="empty-state">
                             <div className="empty-state-icon">🧵</div>
                             <h4>No Raw Materials Registered</h4>
-                            <p>Register fabric, threads, trims, and packaging materials.</p>
-                            <button
-                              className="btn-primary-action"
-                              style={{ margin: '0 auto' }}
-                              onClick={() => setModalOpen({ ...modalOpen, createMaterial: true })}
-                            >
-                              + Register Raw Material
-                            </button>
+                            <p>Raw materials can be registered by the General Manager in the procurement workspace.</p>
                           </div>
                         </td>
                       </tr>
@@ -813,26 +775,6 @@ export default function AdminWorkspace() {
       {modalOpen.createSupplier && (
         <CreateSupplierModal
           onClose={() => setModalOpen({ ...modalOpen, createSupplier: false })}
-          onSuccess={(msg) => {
-            showNotification('success', msg);
-            loadData();
-          }}
-        />
-      )}
-
-      {modalOpen.createProduct && (
-        <CreateProductModal
-          onClose={() => setModalOpen({ ...modalOpen, createProduct: false })}
-          onSuccess={(msg) => {
-            showNotification('success', msg);
-            loadData();
-          }}
-        />
-      )}
-
-      {modalOpen.createMaterial && (
-        <CreateMaterialModal
-          onClose={() => setModalOpen({ ...modalOpen, createMaterial: false })}
           onSuccess={(msg) => {
             showNotification('success', msg);
             loadData();
