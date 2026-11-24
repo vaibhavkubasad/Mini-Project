@@ -164,98 +164,67 @@ export default function RoleSelect() {
   return (
     <div className="user-type-page">
       <div className="auth-portal-wrapper">
-        {/* LEFT COLUMN: Showcase / Role Context */}
+        {/* LEFT COLUMN: Real Garment Factory Photography */}
         <div className="auth-showcase-column">
           <div>
-            <div className="auth-showcase-brand">
+            <div className="auth-showcase-photo-card">
               <img 
-                src="/prabhat_logo.png" 
-                alt="Prabhat Creations" 
-                className="auth-showcase-logo" 
+                src="/images/factory-floor.jpg" 
+                alt="Garment Manufacturing Line" 
+                className="auth-showcase-photo" 
               />
-              <div>
-                <div className="auth-showcase-title">PRABHAT CREATIONS</div>
-                <div className="auth-showcase-sub">Garment Manufacturing ERP</div>
+              <div className="auth-photo-overlay">
+                <div className="auth-showcase-brand">
+                  <img 
+                    src="/prabhat_logo.png" 
+                    alt="Prabhat Creations" 
+                    className="auth-showcase-logo" 
+                  />
+                  <div>
+                    <div className="auth-showcase-title">PRABHAT CREATIONS</div>
+                    <div className="auth-showcase-sub">Garment Manufacturing</div>
+                  </div>
+                </div>
+
+                <div className="auth-photo-caption">
+                  <span className="auth-factory-tag">🏭 Factory Floor &amp; Line Operations</span>
+                  <h3>Apparel Production Facility</h3>
+                  <p>
+                    {selectedRole 
+                      ? `Accessing: ${selectedRole.name} • ${selectedRole.badge}` 
+                      : 'High-grade garment manufacturing from fabric intake to finished packaging.'}
+                  </p>
+                </div>
               </div>
             </div>
 
-            {!selectedRole ? (
-              <>
-                <div className="auth-showcase-hero">
-                  <h2>Precision Apparel Manufacturing &amp; Floor Governance</h2>
-                  <p>
-                    A unified digital system coordinating procurement, fabric inventory, 
-                    cut-to-pack line tracking, and multi-stage quality inspections.
-                  </p>
+            <div className="auth-secondary-photo-strip">
+              <img 
+                src="/images/fabric-stock.jpg" 
+                alt="Fabric and Materials Inventory" 
+                className="auth-secondary-img" 
+              />
+              <div className="auth-secondary-info">
+                <h4>Fabric &amp; Trims Warehouse</h4>
+                <p>Roll storage, cut planning &amp; line delivery</p>
+                <div className="auth-stage-tags">
+                  <span>Cutting</span>
+                  <span>•</span>
+                  <span>Stitching</span>
+                  <span>•</span>
+                  <span>Finishing</span>
+                  <span>•</span>
+                  <span>Packing</span>
                 </div>
-
-                <div className="auth-pillars-list">
-                  <div className="auth-pillar-item">
-                    <span className="auth-pillar-icon">🧵</span>
-                    <div className="auth-pillar-text">
-                      <h4>Procurement &amp; Material Stock</h4>
-                      <p>Multi-item supplier delivery receipts and verified fabric stock governance.</p>
-                    </div>
-                  </div>
-
-                  <div className="auth-pillar-item">
-                    <span className="auth-pillar-icon">✂️</span>
-                    <div className="auth-pillar-text">
-                      <h4>Cut-to-Pack Stage Execution</h4>
-                      <p>Governed sequential flow through Cutting, Stitching, Finishing, and Packing.</p>
-                    </div>
-                  </div>
-
-                  <div className="auth-pillar-item">
-                    <span className="auth-pillar-icon">🛡️</span>
-                    <div className="auth-pillar-text">
-                      <h4>Role-Segregated Workspaces</h4>
-                      <p>Tailored portals ensuring clear accountability for every factory role.</p>
-                    </div>
-                  </div>
-
-                  <div className="auth-pillar-item">
-                    <span className="auth-pillar-icon">🔍</span>
-                    <div className="auth-pillar-text">
-                      <h4>Quality Assurance &amp; Audits</h4>
-                      <p>Rigorous pass/defect/rework reconciliation with inspection clearance.</p>
-                    </div>
-                  </div>
-                </div>
-              </>
-            ) : (
-              <>
-                <div className="auth-showcase-hero">
-                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-                    <span style={{ fontSize: '1.8rem' }}>{selectedRole.icon || '👔'}</span>
-                    <span className="auth-status-chip">{selectedRole.badge}</span>
-                  </div>
-                  <h2>{selectedRole.name} Workspace</h2>
-                  <p>{selectedRole.description}</p>
-                </div>
-
-                <div className="auth-pillars-list">
-                  <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#fce7a2', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '4px' }}>
-                    Department Responsibilities:
-                  </div>
-                  {selectedRole.allowedActions?.map((action, idx) => (
-                    <div key={idx} className="auth-pillar-item">
-                      <span className="auth-pillar-icon">✓</span>
-                      <div className="auth-pillar-text">
-                        <h4>{action}</h4>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </>
-            )}
+              </div>
+            </div>
           </div>
 
           <div className="auth-showcase-footer">
             <span>© 2026 Prabhat Creations</span>
             <span className="auth-status-chip">
               <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#22c55e', display: 'inline-block' }}></span>
-              PostgreSQL Connected
+              Factory Operations
             </span>
           </div>
         </div>
