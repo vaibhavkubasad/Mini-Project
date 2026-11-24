@@ -13,80 +13,75 @@ export const ROLES = [
     id: "admin",
     name: "Admin",
     badge: "System Administration",
-    icon: "🛡️",
-    description: "Manages users, roles, system settings, and factory-wide operational oversight",
+    description: "Manages users, roles and system settings",
     allowedActions: [
       "Manage user accounts & authentication",
-      "Assign and update workforce roles",
-      "Factory-wide supervision & supplier directory",
-      "Database & catalog oversight"
+      "Assign and update user roles",
+      "Configure system parameters & audit logs",
+      "Database maintenance overview"
     ],
     defaultEmail: "admin@prabhatcreations.com",
-    tagline: "Access Governance & Factory Oversight",
+    tagline: "E1 Access Control & System Oversight",
     iconType: "shield"
   },
   {
     id: "general-manager",
     name: "General Manager",
     badge: "Production Strategy",
-    icon: "👔",
-    description: "Creates production plans, verifies raw material orders, and manages supplier pipelines",
+    description: "Creates production plans and batches, sets priorities, views schedules",
     allowedActions: [
       "Create master production plans",
-      "Procurement order verification & receipts",
-      "Raw material inventory governance",
+      "Initialize batch allocations",
+      "Define order priorities for E3 scheduler",
       "Review factory-wide completion timelines"
     ],
     defaultEmail: "gm@prabhatcreations.com",
-    tagline: "Procurement, Inventory & Production Plans",
+    tagline: "E3 Scheduling & Resource Planning",
     iconType: "chart"
   },
   {
     id: "production-supervisor",
     name: "Production Supervisor",
     badge: "Floor Operations",
-    icon: "⚙️",
-    description: "Supervises line execution across Cutting, Stitching, Finishing, and Packing stages",
+    description: "Updates stage status on the floor (Cutting, Stitching, Finishing, Packing)",
     allowedActions: [
-      "Monitor active manufacturing batches",
-      "Sequential stage transitions & validation",
-      "Daily progress & output recording",
-      "Workstation FIFO queues & dispatch"
+      "Monitor active batches across stages",
+      "Trigger 'advanceStage' transitions (E4)",
+      "Verify stage prerequisites on shop floor",
+      "Log shift throughput and operator tasks"
     ],
     defaultEmail: "supervisor@prabhatcreations.com",
-    tagline: "Shop Floor & Sequential Stage Control",
+    tagline: "E4 Stage Control (Cutting -> Stitching -> Finishing -> Packing)",
     iconType: "cogs"
   },
   {
     id: "quality-inspector",
     name: "Quality Inspector",
     badge: "Quality Assurance",
-    icon: "🔍",
-    description: "Inspects completed pieces, verifies quality compliance, and logs rework or defects",
+    description: "Records inspection results against a batch",
     allowedActions: [
       "Inspect finished & in-progress batches",
       "Record passed, rejected, and reworked quantities",
-      "Enforce zero-defect thresholds & reconciliation",
-      "Issue final batch inspection clearance"
+      "Enforce zero negative counts and batch limit constraints",
+      "Submit batch inspection certificates"
     ],
     defaultEmail: "qc@prabhatcreations.com",
-    tagline: "Batch Inspection & Quality Certifications",
+    tagline: "Batch Inspection & Defect Tracking",
     iconType: "check"
   },
   {
     id: "sales-manager",
     name: "Sales Manager",
     badge: "Supply & Inventory",
-    icon: "📦",
-    description: "Tracks finished garment stock availability and coordinates customer dispatches",
+    description: "Manages material stock and responds to replenishment requests",
     allowedActions: [
-      "Monitor available finished garment inventory",
-      "Customer dispatch coordination & shipment manifests",
-      "Delivery tracking & release signoff",
-      "Customer order fulfillment status"
+      "Track raw fabric, thread & trim stock levels",
+      "Fulfill material replenishment requests from E3",
+      "Process new customer sales orders",
+      "Coordinate delivery dates and order due-times"
     ],
     defaultEmail: "sales@prabhatcreations.com",
-    tagline: "Finished Stock & Customer Dispatches",
+    tagline: "E3 Material Availability & Stock Check",
     iconType: "box"
   }
 ];

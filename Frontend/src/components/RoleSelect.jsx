@@ -10,11 +10,12 @@ export default function RoleSelect() {
   const { role: routeRoleParam } = useParams();
   const { login, setUser, setToken } = useAuth();
 
-  const initialRole = routeRoleParam ? getRoleById(routeRoleParam) : null;
-  const [selectedRole, setSelectedRole] = useState(initialRole);
+  // Default to Admin or the route parameter role
+  const initialRole = routeRoleParam ? getRoleById(routeRoleParam) : ROLES[0];
+  const [selectedRole, setSelectedRole] = useState(initialRole || ROLES[0]);
 
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
+  const [username, setUsername] = useState('prabhatjain');
+  const [password, setPassword] = useState('Prabhat@123');
   const [message, setMessage] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [hasNoUsers, setHasNoUsers] = useState(false);
@@ -22,14 +23,15 @@ export default function RoleSelect() {
 
   // Check if system has users
   useEffect(() => {
-    api.auth.checkStatus()
+    api.auth
+      .checkStatus()
       .then((res) => {
         if (res.data?.initialized === false) {
           setHasNoUsers(true);
         }
       })
       .catch(() => {
-        // Backend might be offline or using mock
+        // Backend offline or fallback
       });
   }, []);
 
@@ -47,9 +49,6 @@ export default function RoleSelect() {
         }
         setMessage(null);
       }
-    } else {
-      setSelectedRole(null);
-      setMessage(null);
     }
   }, [routeRoleParam]);
 
@@ -63,15 +62,6 @@ export default function RoleSelect() {
       setPassword('factory123');
     }
     setMessage(null);
-    navigate(`/login/${roleItem.id}`, { replace: true });
-  };
-
-  const handleResetRole = () => {
-    setSelectedRole(null);
-    setUsername('');
-    setPassword('');
-    setMessage(null);
-    navigate('/signin', { replace: true });
   };
 
   const handleLogin = async (e) => {
@@ -96,7 +86,7 @@ export default function RoleSelect() {
 
       setMessage({
         type: 'success',
-        text: `✓ Login verified for ${selectedRole?.name || 'User'}! Redirecting...`,
+        text: `✓ Login verified for ${res?.user?.name || selectedRole?.name}! Redirecting...`,
       });
       setTimeout(() => {
         navigate(targetRoute);
@@ -162,282 +152,181 @@ export default function RoleSelect() {
   };
 
   return (
-    <div className="user-type-page">
-      <div className="auth-portal-wrapper">
-        {/* LEFT COLUMN: Real Garment Factory Photography */}
-        <div className="auth-showcase-column">
-          <div>
-            <div className="auth-showcase-photo-card">
-              <img 
-                src="/images/factory-floor.jpg" 
-                alt="Garment Manufacturing Line" 
-                className="auth-showcase-photo" 
-              />
-              <div className="auth-photo-overlay">
-                <div className="auth-showcase-brand">
-                  <img 
-                    src="/prabhat_logo.png" 
-                    alt="Prabhat Creations" 
-                    className="auth-showcase-logo" 
-                  />
-                  <div>
-                    <div className="auth-showcase-title">PRABHAT CREATIONS</div>
-                    <div className="auth-showcase-sub">Garment Manufacturing</div>
-                  </div>
-                </div>
-
-                <div className="auth-photo-caption">
-                  <span className="auth-factory-tag">🏭 Factory Floor &amp; Line Operations</span>
-                  <h3>Apparel Production Facility</h3>
-                  <p>
-                    {selectedRole 
-                      ? `Accessing: ${selectedRole.name} • ${selectedRole.badge}` 
-                      : 'High-grade garment manufacturing from fabric intake to finished packaging.'}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="auth-secondary-photo-strip">
-              <img 
-                src="/images/fabric-stock.jpg" 
-                alt="Fabric and Materials Inventory" 
-                className="auth-secondary-img" 
-              />
-              <div className="auth-secondary-info">
-                <h4>Fabric &amp; Trims Warehouse</h4>
-                <p>Roll storage, cut planning &amp; line delivery</p>
-                <div className="auth-stage-tags">
-                  <span>Cutting</span>
-                  <span>•</span>
-                  <span>Stitching</span>
-                  <span>•</span>
-                  <span>Finishing</span>
-                  <span>•</span>
-                  <span>Packing</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="auth-showcase-footer">
-            <span>© 2026 Prabhat Creations</span>
-            <span className="auth-status-chip">
-              <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#22c55e', display: 'inline-block' }}></span>
-              Factory Operations
-            </span>
-          </div>
+    <div className="split-login-container">
+      {/* =========================================================================
+          LEFT HALF: BRAND SHOWCASE (Kaarva-style Atmospheric Editorial Side)
+         ========================================================================= */}
+      <div className="split-login-visual">
+        <div className="split-brand-header">
+          <img
+            src="/prabhat_logo.png"
+            alt="Prabhat Creations"
+            className="split-brand-logo"
+          />
+          <span className="split-brand-name">PRABHAT CREATIONS</span>
         </div>
 
-        {/* RIGHT COLUMN: Interactive Role Selector or Login Card */}
-        <div className="auth-portal-column">
-          {!selectedRole ? (
-            /* VIEW 1: Department Role Selection */
-            <div id="view-role-selection">
-              <div className="auth-nav-bar">
-                <Link to="/" className="auth-back-link">
-                  &larr; Back to Home
-                </Link>
-                <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                  5 Workspaces Available
-                </span>
-              </div>
+        <div className="split-hero-content">
+          <span className="split-hero-tag">Enterprise Manufacturing Suite</span>
+          <h1 className="split-hero-headline">
+            One platform.
+            <span className="serif-accent">A clearer path.</span>
+          </h1>
+          <p className="split-hero-desc">
+            Seamlessly coordinate fabric procurement, verified inventory readiness,
+            sequential stage execution, and role-governed workforce management.
+          </p>
+        </div>
 
-              <div className="auth-portal-header">
-                <h2>Select Department Role</h2>
-                <p>
-                  Choose your designated factory role to sign in and open your operational workspace.
-                </p>
-              </div>
+        <div className="split-visual-footer">
+          <div className="split-live-pill">
+            <span className="split-live-dot"></span>
+            <span>Production Live &bull; PostgreSQL Neon &bull; Role-Governed Access</span>
+          </div>
+        </div>
+      </div>
 
-              {hasNoUsers && (
-                <div
-                  style={{
-                    background: '#fef3c7',
-                    border: '1px solid #fde68a',
-                    color: '#92400e',
-                    padding: '10px 14px',
-                    borderRadius: '8px',
-                    fontSize: '0.82rem',
-                    marginBottom: '1rem',
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                  }}
-                >
-                  <span>⚡ Database has no users yet.</span>
-                  <button
-                    type="button"
-                    onClick={() => setShowSetupModal(true)}
-                    style={{
-                      background: '#d97706',
-                      color: '#fff',
-                      border: 'none',
-                      padding: '4px 8px',
-                      borderRadius: '4px',
-                      fontWeight: 600,
-                      cursor: 'pointer',
-                      fontSize: '0.75rem',
-                    }}
-                  >
-                    Create User
-                  </button>
-                </div>
-              )}
+      {/* =========================================================================
+          RIGHT HALF: CLEAN AUTHENTICATION FORM SIDE
+         ========================================================================= */}
+      <div className="split-login-form-side">
+        <div className="split-top-bar">
+          <Link to="/" className="split-back-link">
+            &larr; BACK HOME
+          </Link>
+        </div>
 
-              <div className="role-cards-container" id="view-role-buttons">
-                {ROLES.map((role) => (
-                  <div
-                    key={role.id}
-                    className="role-entry-card"
-                    onClick={() => handleSelectRole(role)}
-                    id={`btn-role-${role.id}`}
-                  >
-                    <div className="role-entry-main">
-                      <div className="role-entry-icon">
-                        {role.icon || '📁'}
-                      </div>
-                      <div className="role-entry-info">
-                        <h3>
-                          {role.name}
-                          <span className="role-entry-badge">{role.badge}</span>
-                        </h3>
-                        <p>{role.description}</p>
-                      </div>
-                    </div>
-                    <span className="role-entry-arrow">&rarr;</span>
-                  </div>
-                ))}
-              </div>
+        <div className="split-form-wrapper">
+          <h2 className="split-form-title">Sign in to your account</h2>
+          <p className="split-form-subtitle">
+            Select your assigned factory role and enter your system credentials to access your workspace.
+          </p>
 
-              <div style={{ textAlign: 'center', marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid var(--line)' }}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const gmRole = ROLES.find((r) => r.id === 'general-manager') || ROLES[1];
-                    handleSelectRole(gmRole);
-                  }}
-                  style={{
-                    background: 'var(--soft-green)',
-                    color: 'var(--primary)',
-                    border: '1px solid rgba(85, 107, 47, 0.3)',
-                    padding: '0.6rem 1.25rem',
-                    borderRadius: '8px',
-                    fontSize: '0.85rem',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                  }}
-                >
-                  <span>🚀 Launch General Manager Workspace</span>
-                  <span>&rarr;</span>
-                </button>
-              </div>
-            </div>
-          ) : (
-            /* VIEW 2: Role Login Form */
-            <div id="view-selected-role">
-              <div className="auth-nav-bar">
-                <button
-                  type="button"
-                  className="auth-back-link"
-                  onClick={handleResetRole}
-                  style={{ background: 'none', border: 'none', cursor: 'pointer' }}
-                  id="btn-select-different-role"
-                >
-                  &larr; Choose a different role
-                </button>
-                <Link to="/" className="auth-back-link">
-                  Home
-                </Link>
-              </div>
-
-              <div className="auth-portal-header">
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-                  <span style={{ fontSize: '1.4rem' }}>{selectedRole.icon || '👤'}</span>
-                  <span className="role-entry-badge">{selectedRole.badge}</span>
-                </div>
-                <h2>Sign In as {selectedRole.name}</h2>
-                <p>
-                  Enter your assigned credentials to access the {selectedRole.name} dashboard.
-                </p>
-              </div>
-
-              <form onSubmit={handleLogin} className="login-card-form">
-                <div className="form-group" style={{ marginBottom: '1rem' }}>
-                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '4px', color: 'var(--text)' }}>
-                    System Username
-                  </label>
-                  <input
-                    id="input-username"
-                    type="text"
-                    placeholder="e.g. prabhatjain"
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
-                    required
-                  />
-                </div>
-
-                <div className="form-group" style={{ marginBottom: '1rem' }}>
-                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '4px', color: 'var(--text)' }}>
-                    Password
-                  </label>
-                  <input
-                    id="input-password"
-                    type="password"
-                    placeholder="Enter password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                  />
-                </div>
-
-                <button
-                  type="button"
-                  className="demo-fill-btn"
-                  onClick={handlePrefill}
-                  style={{ marginBottom: '1rem', width: '100%' }}
-                >
-                  ⚡ Auto-fill credentials for {selectedRole.name}
-                </button>
-
-                <button
-                  type="submit"
-                  className="user-type-login-button"
-                  id="btn-login-submit"
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? "Authenticating..." : `Sign In as ${selectedRole.name}`}
-                </button>
-
-                <div style={{ textAlign: 'center', marginTop: '12px' }}>
-                  <button
-                    type="button"
-                    onClick={handleDemoBypass}
-                    style={{
-                      background: 'none',
-                      border: 'none',
-                      color: 'var(--primary)',
-                      fontSize: '0.82rem',
-                      textDecoration: 'underline',
-                      cursor: 'pointer',
-                      fontWeight: 600,
-                    }}
-                  >
-                    Direct Workspace Access as {selectedRole.name} &rarr;
-                  </button>
-                </div>
-
-                {message && (
-                  <p className={`user-type-message user-type-message-${message.type}`} id="login-message-box" style={{ marginTop: '1rem' }}>
-                    {message.text}
-                  </p>
-                )}
-              </form>
+          {hasNoUsers && (
+            <div
+              style={{
+                background: '#fef3c7',
+                border: '1px solid #fde68a',
+                color: '#92400e',
+                padding: '10px 14px',
+                borderRadius: '8px',
+                fontSize: '0.82rem',
+                marginBottom: '1.25rem',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+              }}
+            >
+              <span>⚡ Database has no users yet.</span>
+              <button
+                type="button"
+                onClick={() => setShowSetupModal(true)}
+                style={{
+                  background: '#d97706',
+                  color: '#fff',
+                  border: 'none',
+                  padding: '4px 8px',
+                  borderRadius: '4px',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  fontSize: '0.75rem',
+                }}
+              >
+                Create Admin
+              </button>
             </div>
           )}
+
+          {/* Role Selection Tabs */}
+          <div className="split-role-selector-label">Factory Role</div>
+          <div className="split-role-pills">
+            {ROLES.map((r) => (
+              <button
+                key={r.id}
+                type="button"
+                className={`split-role-pill ${selectedRole?.id === r.id ? 'active' : ''}`}
+                onClick={() => handleSelectRole(r)}
+              >
+                {r.name}
+              </button>
+            ))}
+          </div>
+
+          <form onSubmit={handleLogin}>
+            <div className="split-field-group">
+              <label className="split-field-label">System Username</label>
+              <input
+                id="input-username"
+                type="text"
+                className="split-input"
+                placeholder={selectedRole?.name === 'Admin' ? 'prabhatjain' : 'e.g. username'}
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                required
+              />
+            </div>
+
+            <div className="split-field-group">
+              <label className="split-field-label">Password</label>
+              <input
+                id="input-password"
+                type="password"
+                className="split-input"
+                placeholder="••••••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+            </div>
+
+            <div className="split-helper-row">
+              <button
+                type="button"
+                className="split-autofill-btn"
+                onClick={handlePrefill}
+              >
+                ⚡ Auto-fill credentials for {selectedRole?.name}
+              </button>
+            </div>
+
+            <button
+              type="submit"
+              className="split-submit-btn"
+              id="btn-login-submit"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? 'Authenticating...' : `Sign in as ${selectedRole?.name || 'User'} →`}
+            </button>
+
+            <button
+              type="button"
+              className="split-demo-link"
+              onClick={handleDemoBypass}
+            >
+              Explore workspace as Demo {selectedRole?.name} &rarr;
+            </button>
+
+            {message && (
+              <div
+                style={{
+                  marginTop: '1rem',
+                  padding: '0.75rem 1rem',
+                  borderRadius: '8px',
+                  fontSize: '0.85rem',
+                  fontWeight: 500,
+                  backgroundColor: message.type === 'success' ? '#ecfdf5' : '#fef2f2',
+                  border: `1px solid ${message.type === 'success' ? '#a7f3d0' : '#fecaca'}`,
+                  color: message.type === 'success' ? '#065f46' : '#991b1b',
+                }}
+              >
+                {message.text}
+              </div>
+            )}
+          </form>
+        </div>
+
+        <div style={{ textAlign: 'center', fontSize: '0.75rem', color: '#999' }}>
+          Prabhat Creations &bull; Garment Manufacturing System &copy; {new Date().getFullYear()}
         </div>
       </div>
 
