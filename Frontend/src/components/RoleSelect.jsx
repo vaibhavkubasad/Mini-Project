@@ -177,13 +177,6 @@ export default function RoleSelect() {
             sequential stage execution, and role-governed workforce management.
           </p>
         </div>
-
-        <div className="split-visual-footer">
-          <div className="split-live-pill">
-            <span className="split-live-dot"></span>
-            <span>Production Live &bull; PostgreSQL Neon &bull; Role-Governed Access</span>
-          </div>
-        </div>
       </div>
 
       {/* =========================================================================
