@@ -14,8 +14,28 @@ export default function CreateEmployeeModal({ rolesList, onClose, onSuccess }) {
     e.preventDefault();
     setError(null);
 
-    if (!name.trim() || !username.trim() || !password.trim()) {
-      setError('Name, username, and password are required.');
+    if (!name.trim()) {
+      setError('Employee full name is required (e.g. Ramesh Kulkarni).');
+      return;
+    }
+    if (!username.trim()) {
+      setError('System username is required. It will be used by this employee to log in.');
+      return;
+    }
+    if (/\s/.test(username.trim())) {
+      setError('Username must not contain spaces. Use dots or underscores instead (e.g. ramesh.kulkarni).');
+      return;
+    }
+    if (!password.trim()) {
+      setError('Password is required.');
+      return;
+    }
+    if (password.trim().length < 6) {
+      setError('Password must be at least 6 characters long.');
+      return;
+    }
+    if (contactNo.trim() && !/^[\d\s+\-]{7,15}$/.test(contactNo.trim())) {
+      setError('Contact number appears invalid. Enter a valid phone number (e.g. +91 98765 12345).');
       return;
     }
 

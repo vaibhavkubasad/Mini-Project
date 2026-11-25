@@ -11,6 +11,7 @@ router.get("/stock", authenticate, RawMaterialController.getStock);
 router.get("/", authenticate, RawMaterialController.listRawMaterials);
 router.post("/", authenticate, RawMaterialController.createRawMaterial);
 router.get("/:id", authenticate, RawMaterialController.getRawMaterialById);
+router.delete("/:id", authenticate, RawMaterialController.deleteRawMaterial);
 
 export default router;
 

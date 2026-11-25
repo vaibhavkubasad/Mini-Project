@@ -53,4 +53,36 @@ export class ProductService {
       },
     });
   }
+
+  static async deleteProduct(productId: number) {
+    const existing = await prisma.product.findUnique({
+      where: { productId },
+      include: {
+        productionPlans: true,
+        finishedStocks: true,
+      },
+    });
+
+    if (!existing) {
+      throw new AppError(`Product with ID ${productId} not found.`, 404);
+    }
+
+    if (existing.productionPlans.length > 0) {
+      throw new AppError(
+        `Cannot delete product '${existing.productName}' because it has ${existing.productionPlans.length} production plan(s) associated with it. Please delete the associated production plans first.`,
+        400
+      );
+    }
+
+    if (existing.finishedStocks.length > 0) {
+      throw new AppError(
+        `Cannot delete product '${existing.productName}' because it has finished inventory records.`,
+        400
+      );
+    }
+
+    return prisma.product.delete({
+      where: { productId },
+    });
+  }
 }

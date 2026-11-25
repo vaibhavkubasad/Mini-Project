@@ -13,6 +13,28 @@ export default function CreateSupplierModal({ onClose, onSuccess }) {
     e.preventDefault();
     setError(null);
 
+    if (!name.trim()) {
+      setError('Supplier / company name is required.');
+      return;
+    }
+    if (!email.trim()) {
+      setError('Email address is required. It must be unique for each supplier.');
+      return;
+    }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email.trim())) {
+      setError('Please enter a valid email address (e.g. orders@supplier.com).');
+      return;
+    }
+    if (!contactNo.trim()) {
+      setError('Contact phone number is required.');
+      return;
+    }
+    if (!address.trim()) {
+      setError('Factory / mill address is required.');
+      return;
+    }
+
     setLoading(true);
     try {
       await api.suppliers.create({

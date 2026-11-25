@@ -40,4 +40,18 @@ export class ProductController {
       next(error);
     }
   }
+
+  static async deleteProduct(req: Request, res: Response, next: NextFunction) {
+    try {
+      const productId = parseInt(String(req.params.id), 10);
+      const product = await ProductService.deleteProduct(productId);
+      res.json({
+        success: true,
+        data: product,
+        message: `Product '${product.productName}' deleted successfully.`,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
 }

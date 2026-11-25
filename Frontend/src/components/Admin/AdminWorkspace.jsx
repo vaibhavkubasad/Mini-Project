@@ -96,17 +96,17 @@ export default function AdminWorkspace() {
   // Handle Deactivate/Delete Employee
   const handleDeleteEmployee = async (emp) => {
     if (emp.userId === user?.userId) {
-      showNotification('error', 'You cannot deactivate your own active Admin account.');
+      showNotification('error', 'You cannot delete your own active Admin account.');
       return;
     }
 
-    if (!window.confirm(`Are you sure you want to deactivate or remove employee '${emp.name}'?`)) {
+    if (!window.confirm(`Are you sure you want to delete user account '${emp.name}' (@${emp.username})?`)) {
       return;
     }
 
     try {
       await api.auth.deleteUser(emp.userId);
-      showNotification('success', `Employee '${emp.name}' deactivated successfully.`);
+      showNotification('success', `User '${emp.name}' deleted/deactivated successfully.`);
       loadData();
     } catch (err) {
       showNotification('error', err.message);
@@ -443,10 +443,11 @@ export default function AdminWorkspace() {
                             {emp.userId !== user?.userId && (
                               <button
                                 className="btn-table-action"
-                                style={{ color: '#b91c1c', borderColor: '#fca5a5' }}
+                                style={{ color: '#dc2626', borderColor: '#fca5a5', background: '#fef2f2' }}
                                 onClick={() => handleDeleteEmployee(emp)}
+                                title="Delete user"
                               >
-                                {emp.status === 'Active' ? 'Deactivate' : 'Remove'}
+                                🗑️ Delete
                               </button>
                             )}
                           </div>

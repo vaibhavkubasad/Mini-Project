@@ -18,6 +18,12 @@ router.post(
 // View and filter ready production plans (Accessible to GM and Production Supervisor)
 router.get("/", authenticate, ProductionPlanController.listPlans);
 router.get("/:id", authenticate, ProductionPlanController.getPlanById);
+router.delete(
+  "/:id",
+  authenticate,
+  requireRole(ROLES.GENERAL_MANAGER, ROLES.ADMIN),
+  ProductionPlanController.deletePlan
+);
 
 // Phase 2 / US-06: Create batch under a specific production plan
 router.post(
