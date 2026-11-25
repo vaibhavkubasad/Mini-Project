@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { api } from '../../services/api';
 
 export default function CreatePlanModal({
@@ -9,6 +9,7 @@ export default function CreatePlanModal({
   onOpenCreateProduct,
 }) {
   const [productId, setProductId] = useState(products[0]?.productId || '');
+  const [materialId, setMaterialId] = useState(stockSummary[0]?.materialId || '');
   const [targetQuantity, setTargetQuantity] = useState(100);
   const [startDate, setStartDate] = useState(
     new Date().toISOString().split('T')[0]
@@ -20,12 +21,22 @@ export default function CreatePlanModal({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  // Compute live verified raw material readiness (E3 Business Rule)
-  const totalVerifiedStock = useMemo(() => {
-    return stockSummary.reduce((sum, item) => sum + (item.availableStock || 0), 0);
-  }, [stockSummary]);
+  // Initialize materialId when stockSummary loads
+  useEffect(() => {
+    if (!materialId && stockSummary.length > 0) {
+      setMaterialId(stockSummary[0].materialId);
+    }
+  }, [stockSummary, materialId]);
 
-  const hasSufficientStock = totalVerifiedStock >= targetQuantity && targetQuantity > 0;
+  // Find currently selected raw material
+  const selectedMaterial = useMemo(() => {
+    if (!materialId) return stockSummary[0] || null;
+    return stockSummary.find((m) => m.materialId === Number(materialId)) || null;
+  }, [stockSummary, materialId]);
+
+  // Compute live verified stock readiness for selected raw material (E3 Business Rule)
+  const availableStock = selectedMaterial ? Number(selectedMaterial.availableStock || 0) : 0;
+  const hasSufficientStock = Boolean(selectedMaterial) && availableStock >= targetQuantity && targetQuantity > 0;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -36,6 +47,11 @@ export default function CreatePlanModal({
       return;
     }
 
+    if (!materialId) {
+      setError('Please select the raw material required to manufacture this product.');
+      return;
+    }
+
     if (targetQuantity <= 0) {
       setError('Target quantity must be greater than 0.');
       return;
@@ -43,7 +59,7 @@ export default function CreatePlanModal({
 
     if (!hasSufficientStock) {
       setError(
-        `Material readiness check failed: Total verified available stock (${totalVerifiedStock} units) is less than the requested target quantity (${targetQuantity} units). Please verify incoming material orders first.`
+        `Material readiness check failed: Available verified stock of '${selectedMaterial?.materialName}' (${availableStock} ${selectedMaterial?.unit || 'units'}) is less than the requested target quantity (${targetQuantity} units). Please verify incoming material orders first.`
       );
       return;
     }
@@ -52,6 +68,7 @@ export default function CreatePlanModal({
     try {
       const res = await api.productionPlans.create({
         productId: parseInt(productId, 10),
+        materialId: parseInt(materialId, 10),
         targetQuantity: parseInt(targetQuantity, 10),
         startDate,
         endDate,
@@ -94,17 +111,21 @@ export default function CreatePlanModal({
                     : 'Material Readiness Check: SHORTAGE DETECTED'}
                 </h4>
                 <p>
-                  {hasSufficientStock ? (
-                    <>
-                      Available verified stock: <strong>{totalVerifiedStock} units</strong> covers the requested{' '}
-                      <strong>{targetQuantity} units</strong>. Ready to lock materials for this plan.
-                    </>
+                  {selectedMaterial ? (
+                    hasSufficientStock ? (
+                      <>
+                        Verified available stock of <strong>{selectedMaterial.materialName}</strong> ({availableStock} {selectedMaterial.unit}) covers the requested{' '}
+                        <strong>{targetQuantity} {selectedMaterial.unit}</strong>. Ready to lock materials for this plan.
+                      </>
+                    ) : (
+                      <>
+                        Available verified stock for <strong>{selectedMaterial.materialName}</strong> is only{' '}
+                        <strong>{availableStock} {selectedMaterial.unit}</strong>, but target is{' '}
+                        <strong>{targetQuantity} {selectedMaterial.unit}</strong>. Deficit of {Math.max(0, targetQuantity - availableStock)} {selectedMaterial.unit}. Verify raw material orders before proceeding.
+                      </>
+                    )
                   ) : (
-                    <>
-                      Available verified stock is only <strong>{totalVerifiedStock} units</strong>, but target is{' '}
-                      <strong>{targetQuantity} units</strong>. Deficit of {Math.max(0, targetQuantity - totalVerifiedStock)} units.
-                      Verify raw material orders in Procurement before proceeding.
-                    </>
+                    'Please select a raw material to check inventory readiness.'
                   )}
                 </p>
               </div>
@@ -138,6 +159,25 @@ export default function CreatePlanModal({
             </div>
 
             <div className="form-group">
+              <label>Required Raw Material (Fabric / Trims) *</label>
+              <select
+                value={materialId}
+                onChange={(e) => setMaterialId(e.target.value)}
+                required
+              >
+                <option value="">-- Select Raw Material to Consume --</option>
+                {stockSummary.map((m) => (
+                  <option key={m.materialId} value={m.materialId}>
+                    {m.materialName} ({m.category}) — {m.availableStock} {m.unit} available
+                  </option>
+                ))}
+              </select>
+              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                Select the verified fabric or trim inventory reserved for this garment production run.
+              </span>
+            </div>
+
+            <div className="form-group">
               <label>Target Quantity (Garment Units) *</label>
               <input
                 type="number"
@@ -147,7 +187,7 @@ export default function CreatePlanModal({
                 required
               />
               <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                Each garment requires 1 unit of verified raw material stock.
+                Each garment requires 1 unit of the selected verified raw material stock.
               </span>
             </div>
 

@@ -14,5 +14,11 @@ router.post(
   requireRole(ROLES.GENERAL_MANAGER, ROLES.ADMIN),
   ProductController.createProduct
 );
+router.delete(
+  "/:id",
+  authenticate,
+  requireRole(ROLES.GENERAL_MANAGER, ROLES.ADMIN),
+  ProductController.deleteProduct
+);
 
 export default router;

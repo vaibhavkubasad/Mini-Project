@@ -13,6 +13,15 @@ export default function CreateMaterialModal({ onClose, onSuccess }) {
     e.preventDefault();
     setError(null);
 
+    if (!materialName.trim()) {
+      setError('Raw material name is required (e.g. 100% Cotton Twill Fabric 180 GSM).');
+      return;
+    }
+    if (materialName.trim().length < 3) {
+      setError('Material name must be at least 3 characters long.');
+      return;
+    }
+
     setLoading(true);
     try {
       await api.rawMaterials.create({

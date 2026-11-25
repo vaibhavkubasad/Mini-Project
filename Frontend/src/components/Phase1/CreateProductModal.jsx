@@ -13,6 +13,19 @@ export default function CreateProductModal({ onClose, onSuccess }) {
     e.preventDefault();
     setError(null);
 
+    if (!productName.trim()) {
+      setError('Product name is required (e.g. Classic Oxford Button-Down Shirt).');
+      return;
+    }
+    if (productName.trim().length < 3) {
+      setError('Product name must be at least 3 characters long.');
+      return;
+    }
+    if (!unit.trim()) {
+      setError('Measurement unit is required (e.g. pcs, sets, units).');
+      return;
+    }
+
     setLoading(true);
     try {
       await api.products.create({

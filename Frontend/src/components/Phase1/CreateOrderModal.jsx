@@ -35,12 +35,27 @@ export default function CreateOrderModal({ suppliers, rawMaterials, onClose, onS
     setError(null);
 
     if (!supplierId) {
-      setError('Please select a supplier.');
+      setError('Please select a supplier from the list before creating this order.');
       return;
     }
 
-    if (items.some((it) => !it.materialId || it.quantity <= 0)) {
-      setError('All order items must have a valid raw material and positive quantity.');
+    for (let i = 0; i < items.length; i++) {
+      if (!items[i].materialId) {
+        setError(`Line item ${i + 1}: Please select a raw material.`);
+        return;
+      }
+      if (!items[i].quantity || items[i].quantity <= 0) {
+        setError(`Line item ${i + 1}: Quantity must be greater than zero.`);
+        return;
+      }
+    }
+
+    // Check for duplicate materials in the same order
+    const matIds = items.map((it) => it.materialId);
+    const dupId = matIds.find((id, idx) => matIds.indexOf(id) !== idx);
+    if (dupId) {
+      const dupMat = rawMaterials.find((m) => m.materialId === Number(dupId));
+      setError(`'${dupMat?.materialName || 'A raw material'}' is added more than once. Please combine into a single line item with the total quantity.`);
       return;
     }
 

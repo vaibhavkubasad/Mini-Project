@@ -1,6 +1,7 @@
 import { prisma } from "../lib/prisma.js";
 import { ORDER_STATUS } from "../config/index.js";
 import { AppError } from "../middleware/errorHandler.js";
+import { planMaterialStore } from "./planMaterialStore.js";
 
 export class RawMaterialService {
   static async createRawMaterial(data: {
@@ -45,6 +46,30 @@ export class RawMaterialService {
     }
 
     return material;
+  }
+
+  static async deleteRawMaterial(materialId: number) {
+    const existing = await prisma.rawMaterial.findUnique({
+      where: { materialId },
+      include: {
+        orderItems: true,
+      },
+    });
+
+    if (!existing) {
+      throw new AppError(`Raw material with ID ${materialId} not found.`, 404);
+    }
+
+    if (existing.orderItems.length > 0) {
+      throw new AppError(
+        `Cannot delete raw material '${existing.materialName}' because it is linked to ${existing.orderItems.length} purchase order item(s).`,
+        400
+      );
+    }
+
+    return prisma.rawMaterial.delete({
+      where: { materialId },
+    });
   }
 
   /**
@@ -100,12 +125,13 @@ export class RawMaterialService {
     }
 
     // Material consumption estimate for active production plans
-    // (In garment factory: each product unit consumes approx. fabric & accessories)
+    // (In garment factory: each product unit consumes verified fabric/accessories)
     const activePlans = await prisma.productionPlan.findMany({
       where: {
         status: { in: ["Planned", "In Progress"] },
       },
       select: {
+        planId: true,
         targetQuantity: true,
         productId: true,
       },
@@ -115,9 +141,14 @@ export class RawMaterialService {
       const verifiedStock = verifiedTotals[mat.materialId] || 0;
       const incomingPipeline = pipelineTotals[mat.materialId] || 0;
 
-      // Calculate allocated stock across plans (e.g., 1 plan unit = 1.5 units fabric, 1 trim)
-      // Standard baseline allocation: 1 piece = 1 unit of primary material
-      const allocatedUnits = activePlans.reduce((sum, p) => sum + p.targetQuantity, 0);
+      // Calculate allocated stock across plans assigned to this specific raw material
+      const allocatedUnits = activePlans.reduce((sum, p) => {
+        const assigned = planMaterialStore.get(p.planId);
+        if (assigned) {
+          return assigned.materialId === mat.materialId ? sum + p.targetQuantity : sum;
+        }
+        return sum;
+      }, 0);
       const allocated = Math.min(verifiedStock, allocatedUnits);
       const availableStock = Math.max(0, verifiedStock - allocated);
 

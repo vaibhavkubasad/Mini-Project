@@ -105,6 +105,48 @@ export default function Phase1Workspace() {
     }
   };
 
+  // Handle Delete Product
+  const handleDeleteProduct = async (prod) => {
+    if (!window.confirm(`Are you sure you want to delete product '${prod.productName}'?`)) {
+      return;
+    }
+    try {
+      await api.products.delete(prod.productId);
+      showNotification('success', `Product '${prod.productName}' deleted successfully.`);
+      loadData();
+    } catch (err) {
+      showNotification('error', err.message);
+    }
+  };
+
+  // Handle Delete Production Plan
+  const handleDeletePlan = async (plan) => {
+    if (!window.confirm(`Are you sure you want to delete Master Production Plan #${plan.planId} for '${plan.product?.productName}'?`)) {
+      return;
+    }
+    try {
+      await api.productionPlans.delete(plan.planId);
+      showNotification('success', `Production plan #${plan.planId} deleted successfully.`);
+      loadData();
+    } catch (err) {
+      showNotification('error', err.message);
+    }
+  };
+
+  // Handle Delete Raw Material
+  const handleDeleteMaterial = async (mat) => {
+    if (!window.confirm(`Are you sure you want to delete raw material '${mat.materialName}' from inventory?`)) {
+      return;
+    }
+    try {
+      await api.rawMaterials.delete(mat.materialId);
+      showNotification('success', `Raw material '${mat.materialName}' deleted successfully.`);
+      loadData();
+    } catch (err) {
+      showNotification('error', err.message);
+    }
+  };
+
   // Filter orders
   const filteredOrders = orders.filter((o) => {
     if (orderFilter === 'ALL') return true;
@@ -643,6 +685,7 @@ export default function Phase1Workspace() {
                       <th>Incoming Pipeline</th>
                       <th>Allocated to Plans</th>
                       <th>Stock Status</th>
+                      <th>Actions</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -687,12 +730,22 @@ export default function Phase1Workspace() {
                             {item.status}
                           </span>
                         </td>
+                        <td>
+                          <button
+                            className="btn-table-action"
+                            style={{ color: '#dc2626', borderColor: '#fca5a5', background: '#fef2f2' }}
+                            onClick={() => handleDeleteMaterial(item)}
+                            title="Delete Raw Material"
+                          >
+                            🗑️ Delete
+                          </button>
+                        </td>
                       </tr>
                     ))}
 
                     {stockSummary.length === 0 && (
                       <tr>
-                        <td colSpan="7">
+                        <td colSpan="8">
                           <div className="empty-state">
                             <div className="empty-state-icon">🧵</div>
                             <h4>No Raw Materials Registered</h4>
@@ -822,6 +875,7 @@ export default function Phase1Workspace() {
                       <th>Status</th>
                       <th>Created By</th>
                       <th>Batches (Phase 2)</th>
+                      <th>Actions</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -833,6 +887,11 @@ export default function Phase1Workspace() {
                           <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                             Category: {p.product?.category}
                           </div>
+                          {p.rawMaterial && (
+                            <div style={{ marginTop: '4px', fontSize: '0.75rem', color: '#047857', fontWeight: 600 }}>
+                              🧵 Material: {p.rawMaterial.materialName} ({p.rawMaterial.requiredQuantity || p.targetQuantity} {p.rawMaterial.unit})
+                            </div>
+                          )}
                         </td>
                         <td><strong>{p.targetQuantity} units</strong></td>
                         <td>{p.startDate ? new Date(p.startDate).toLocaleDateString() : 'N/A'}</td>
@@ -867,12 +926,22 @@ export default function Phase1Workspace() {
                             </span>
                           )}
                         </td>
+                        <td>
+                          <button
+                            className="btn-table-action"
+                            style={{ color: '#dc2626', borderColor: '#fca5a5', background: '#fef2f2' }}
+                            onClick={() => handleDeletePlan(p)}
+                            title="Delete Production Plan"
+                          >
+                            🗑️ Delete
+                          </button>
+                        </td>
                       </tr>
                     ))}
 
                     {plans.length === 0 && (
                       <tr>
-                        <td colSpan="8">
+                        <td colSpan="9">
                           <div className="empty-state">
                             <div className="empty-state-icon">📋</div>
                             <h4>No Master Production Plans</h4>
@@ -885,6 +954,92 @@ export default function Phase1Workspace() {
                               onClick={() => setModalOpen({ ...modalOpen, createPlan: true })}
                             >
                               + Create Master Production Plan
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* GARMENT PRODUCTS CATALOG */}
+            <div className="view-header" style={{ marginTop: '2.5rem' }}>
+              <div className="view-title-group">
+                <h3>👗 Garment Products Catalog</h3>
+                <p>Catalog of garment styles and products available for factory production runs.</p>
+              </div>
+              <div className="view-actions-group">
+                <button
+                  className="btn-secondary-action"
+                  onClick={() => setModalOpen({ ...modalOpen, createProduct: true })}
+                >
+                  + Add New Product
+                </button>
+              </div>
+            </div>
+
+            <div className="table-card">
+              <div className="table-responsive">
+                <table className="custom-table">
+                  <thead>
+                    <tr>
+                      <th>Product ID</th>
+                      <th>Product Name</th>
+                      <th>Category</th>
+                      <th>Unit</th>
+                      <th>Description</th>
+                      <th>Linked Plans</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {products.map((prod) => {
+                      const linkedPlansCount = plans.filter((pl) => pl.productId === prod.productId).length;
+                      return (
+                        <tr key={prod.productId}>
+                          <td><strong>#{prod.productId}</strong></td>
+                          <td>
+                            <strong style={{ color: 'var(--text)' }}>{prod.productName}</strong>
+                          </td>
+                          <td>{prod.category}</td>
+                          <td>{prod.unit}</td>
+                          <td style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                            {prod.description || '—'}
+                          </td>
+                          <td>
+                            <span className="badge-status verified">
+                              {linkedPlansCount} plan(s)
+                            </span>
+                          </td>
+                          <td>
+                            <button
+                              className="btn-table-action"
+                              style={{ color: '#dc2626', borderColor: '#fca5a5', background: '#fef2f2' }}
+                              onClick={() => handleDeleteProduct(prod)}
+                              title="Delete Product"
+                            >
+                              🗑️ Delete
+                            </button>
+                          </td>
+                        </tr>
+                      );
+                    })}
+
+                    {products.length === 0 && (
+                      <tr>
+                        <td colSpan="7">
+                          <div className="empty-state">
+                            <div className="empty-state-icon">👗</div>
+                            <h4>No Garment Products Registered</h4>
+                            <p>Register shirts, trousers, or apparel to start scheduling production plans.</p>
+                            <button
+                              className="btn-secondary-action"
+                              style={{ margin: '0 auto' }}
+                              onClick={() => setModalOpen({ ...modalOpen, createProduct: true })}
+                            >
+                              + Add New Product
                             </button>
                           </div>
                         </td>

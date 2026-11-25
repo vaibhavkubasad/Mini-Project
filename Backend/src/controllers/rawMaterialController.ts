@@ -41,6 +41,20 @@ export class RawMaterialController {
     }
   }
 
+  static async deleteRawMaterial(req: Request, res: Response, next: NextFunction) {
+    try {
+      const materialId = parseInt(String(req.params.id), 10);
+      const material = await RawMaterialService.deleteRawMaterial(materialId);
+      res.json({
+        success: true,
+        data: material,
+        message: `Raw material '${material.materialName}' deleted successfully.`,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
   static async getStock(req: Request, res: Response, next: NextFunction) {
     try {
       const stock = await RawMaterialService.getStockSummary();

@@ -27,10 +27,14 @@ async function request(endpoint, options = {}) {
     const data = await res.json().catch(() => null);
 
     if (!res.ok) {
-      const errorMessage = data?.message || `Request failed with status ${res.status}`;
+      const errorMessage =
+        data?.message ||
+        data?.error?.message ||
+        (typeof data?.error === 'string' ? data.error : null) ||
+        `Request failed with status ${res.status}`;
       const error = new Error(errorMessage);
       error.status = res.status;
-      error.details = data?.details || null;
+      error.details = data?.error?.details || data?.details || null;
       throw error;
     }
 
@@ -68,6 +72,7 @@ export const api = {
     list: () => request('/raw-materials'),
     getStockSummary: () => request('/raw-materials/stock'),
     create: (materialData) => request('/raw-materials', { method: 'POST', body: JSON.stringify(materialData) }),
+    delete: (id) => request(`/raw-materials/${id}`, { method: 'DELETE' }),
   },
 
   // Products
@@ -75,6 +80,7 @@ export const api = {
     list: () => request('/products'),
     getById: (id) => request(`/products/${id}`),
     create: (productData) => request('/products', { method: 'POST', body: JSON.stringify(productData) }),
+    delete: (id) => request(`/products/${id}`, { method: 'DELETE' }),
   },
 
   // Material Orders (Procurement)
@@ -98,6 +104,7 @@ export const api = {
     },
     getById: (id) => request(`/production-plans/${id}`),
     create: (planData) => request('/production-plans', { method: 'POST', body: JSON.stringify(planData) }),
+    delete: (id) => request(`/production-plans/${id}`, { method: 'DELETE' }),
   },
 
   // Batches (Floor Production)

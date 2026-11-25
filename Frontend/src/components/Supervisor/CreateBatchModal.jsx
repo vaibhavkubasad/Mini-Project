@@ -119,6 +119,11 @@ export default function CreateBatchModal({
                 <div>
                   <strong>Product:</strong> {selectedPlan.product?.productName} &bull;{' '}
                   <strong>Target Quantity:</strong> {selectedPlan.targetQuantity} units
+                  {selectedPlan.rawMaterial && (
+                    <div style={{ marginTop: '3px', fontSize: '0.8rem', color: '#047857' }}>
+                      🧵 <strong>Allocated Material:</strong> {selectedPlan.rawMaterial.materialName} ({selectedPlan.rawMaterial.requiredQuantity || selectedPlan.targetQuantity} {selectedPlan.rawMaterial.unit})
+                    </div>
+                  )}
                   <div style={{ marginTop: '4px', fontSize: '0.78rem' }}>
                     Already Allocated: {totalAllocated} units &bull; Remaining Unplanned Capacity:{' '}
                     <strong>{remainingCapacity} units</strong>

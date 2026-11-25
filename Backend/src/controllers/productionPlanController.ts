@@ -42,4 +42,18 @@ export class ProductionPlanController {
       next(error);
     }
   }
+
+  static async deletePlan(req: Request, res: Response, next: NextFunction) {
+    try {
+      const planId = parseInt(String(req.params.id), 10);
+      const result = await ProductionPlanService.deletePlan(planId);
+      res.json({
+        success: true,
+        data: result,
+        message: `Production plan #${planId} deleted successfully.`,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
 }
