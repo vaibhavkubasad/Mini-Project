@@ -82,6 +82,10 @@ export default function RoleSelect() {
         targetRoute = '/admin';
       } else if (userRole === 'Production Supervisor') {
         targetRoute = '/supervisor';
+      } else if (userRole === 'Quality Inspector') {
+        targetRoute = '/qc';
+      } else if (userRole === 'Sales Manager') {
+        targetRoute = '/sales';
       }
 
       setMessage({
@@ -117,10 +121,14 @@ export default function RoleSelect() {
   const handleDemoBypass = async () => {
     const isAdmin = selectedRole?.name === 'Admin';
     const isSupervisor = selectedRole?.name === 'Production Supervisor';
+    const isQC = selectedRole?.name === 'Quality Inspector';
+    const isSales = selectedRole?.name === 'Sales Manager';
     const defaultUsername = isAdmin
       ? 'prabhatjain'
       : isSupervisor
       ? 'production.supervisor'
+      : isQC
+      ? 'quality.inspector'
       : 'general.manager';
     const defaultPassword = isAdmin ? 'Prabhat@123' : 'factory123';
 
@@ -132,6 +140,10 @@ export default function RoleSelect() {
           ? '/admin'
           : userRole === 'Production Supervisor'
           ? '/supervisor'
+          : userRole === 'Quality Inspector'
+          ? '/qc'
+          : userRole === 'Sales Manager'
+          ? '/sales'
           : '/workspace';
       navigate(targetRoute);
     } catch {
@@ -147,7 +159,7 @@ export default function RoleSelect() {
       };
       setUser(demoUser);
       setToken('demo-phase1-token');
-      navigate(isAdmin ? '/admin' : isSupervisor ? '/supervisor' : '/workspace');
+      navigate(isAdmin ? '/admin' : isSupervisor ? '/supervisor' : isQC ? '/qc' : isSales ? '/sales' : '/workspace');
     }
   };
 

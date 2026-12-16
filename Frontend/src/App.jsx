@@ -6,6 +6,8 @@ import RoleSelect from './components/RoleSelect';
 import Phase1Workspace from './components/Phase1/Phase1Workspace';
 import AdminWorkspace from './components/Admin/AdminWorkspace';
 import SupervisorWorkspace from './components/Supervisor/SupervisorWorkspace';
+import QCWorkspace from './components/QC/QCWorkspace';
+import SalesWorkspace from './components/Sales/SalesWorkspace';
 
 function ProtectedRoute({ children }) {
   const { isAuthenticated } = useAuth();
@@ -36,6 +38,22 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <SupervisorWorkspace />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/qc"
+            element={
+              <ProtectedRoute>
+                <QCWorkspace />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/sales"
+            element={
+              <ProtectedRoute>
+                <SalesWorkspace />
               </ProtectedRoute>
             }
           />
