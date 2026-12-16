@@ -63,7 +63,7 @@ export default function RecordProgressModal({ batch, onClose, onSuccess }) {
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-container" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <h3>📦 Update Processed Goods / Record Daily Output</h3>
+          <h3>Update Processed Goods / Record Daily Output</h3>
           <button className="btn-modal-close" onClick={onClose}>
             &times;
           </button>
@@ -143,7 +143,7 @@ export default function RecordProgressModal({ batch, onClose, onSuccess }) {
                 color: '#166534',
               }}
             >
-              <strong>💡 Real-Time Sync with General Manager:</strong>
+              <strong>Real-Time Sync with General Manager:</strong>
               <div style={{ marginTop: '4px' }}>
                 Updating processed units keeps the GM Dashboard informed in real time of floor throughput.
                 If processed quantity equals the full batch size ({batch.quantity} units), the stage will automatically transition to <strong>Completed</strong>!

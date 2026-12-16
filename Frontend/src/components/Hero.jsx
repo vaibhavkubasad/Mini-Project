@@ -65,7 +65,7 @@ export default function Hero() {
 
               <div className="architecture-engines-list">
                 <div className="arch-engine-row">
-                  <div className="arch-engine-code" style={{ background: '#ecfdf5', color: '#059669' }}>📦</div>
+                  <div className="arch-engine-code" style={{ background: '#ecfdf5', color: '#059669' }}>01</div>
                   <div className="arch-engine-info">
                     <h4>Procurement &amp; Material Verification</h4>
                     <p>Track supplier orders, inspect incoming fabrics, and verify raw stock availability.</p>
@@ -73,7 +73,7 @@ export default function Hero() {
                 </div>
 
                 <div className="arch-engine-row">
-                  <div className="arch-engine-code" style={{ background: '#eff6ff', color: '#2563eb' }}>📋</div>
+                  <div className="arch-engine-code" style={{ background: '#eff6ff', color: '#2563eb' }}>02</div>
                   <div className="arch-engine-info">
                     <h4>Master Production Planning</h4>
                     <p>Automate capacity checks and schedule production plans with verified raw materials.</p>
@@ -81,7 +81,7 @@ export default function Hero() {
                 </div>
 
                 <div className="arch-engine-row">
-                  <div className="arch-engine-code" style={{ background: '#fef3c7', color: '#d97706' }}>⚙️</div>
+                  <div className="arch-engine-code" style={{ background: '#fef3c7', color: '#d97706' }}>03</div>
                   <div className="arch-engine-info">
                     <h4>Floor Stage Orchestration</h4>
                     <p>Guide batches sequentially through Cutting, Stitching, Finishing, and Packing.</p>
@@ -89,7 +89,7 @@ export default function Hero() {
                 </div>
 
                 <div className="arch-engine-row">
-                  <div className="arch-engine-code" style={{ background: '#fdf4ff', color: '#9333ea' }}>🔍</div>
+                  <div className="arch-engine-code" style={{ background: '#fdf4ff', color: '#9333ea' }}>04</div>
                   <div className="arch-engine-info">
                     <h4>Quality Control &amp; Dispatch</h4>
                     <p>Log inspection counts, manage rework cycles, and authorize retail-ready dispatch.</p>

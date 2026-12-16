@@ -37,7 +37,7 @@ export default function CreateRoleModal({ onClose, onSuccess }) {
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-container" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <h3>🛡️ Define New Factory Role</h3>
+          <h3>Define New Factory Role</h3>
           <button className="btn-modal-close" onClick={onClose}>
             &times;
           </button>

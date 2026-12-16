@@ -152,7 +152,7 @@ export default function AdminWorkspace() {
 
           <div className="workspace-user-bar">
             <div className="admin-badge-pill">
-              <span>🛡️ <strong>{user?.name || 'Administrator'}</strong></span>
+              <span><strong>{user?.name || 'Administrator'}</strong></span>
               <span className="admin-role-tag">Admin</span>
             </div>
 
@@ -177,34 +177,34 @@ export default function AdminWorkspace() {
             className={`workspace-tab-btn ${activeTab === 'supervision' ? 'active' : ''}`}
             onClick={() => setActiveTab('supervision')}
           >
-            <span>🌐 Factory Supervision</span>
+            <span>Factory Supervision</span>
           </button>
           <button
             className={`workspace-tab-btn ${activeTab === 'employees' ? 'active' : ''}`}
             onClick={() => setActiveTab('employees')}
           >
-            <span>👥 Employees & Users</span>
+            <span>Employees & Users</span>
             <span className="tab-badge">{employees.length}</span>
           </button>
           <button
             className={`workspace-tab-btn ${activeTab === 'roles' ? 'active' : ''}`}
             onClick={() => setActiveTab('roles')}
           >
-            <span>🛡️ Role Management</span>
+            <span>Role Management</span>
             <span className="tab-badge">{allRoles.length}</span>
           </button>
           <button
             className={`workspace-tab-btn ${activeTab === 'suppliers' ? 'active' : ''}`}
             onClick={() => setActiveTab('suppliers')}
           >
-            <span>🏢 Suppliers</span>
+            <span>Suppliers</span>
             <span className="tab-badge">{suppliers.length}</span>
           </button>
           <button
             className={`workspace-tab-btn ${activeTab === 'catalog' ? 'active' : ''}`}
             onClick={() => setActiveTab('catalog')}
           >
-            <span>👔 Products & Materials</span>
+            <span>Products & Materials</span>
             <span className="tab-badge">{products.length + rawMaterials.length}</span>
           </button>
         </div>
@@ -215,7 +215,7 @@ export default function AdminWorkspace() {
         {/* Sync Indicator & Notifications */}
         {loading && (
           <div style={{ textAlign: 'center', padding: '0.5rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
-            <span>⏳ Synchronizing system records with database...</span>
+            <span>Synchronizing system records with database...</span>
           </div>
         )}
 
@@ -226,7 +226,7 @@ export default function AdminWorkspace() {
               onClick={() => setNotification(null)}
               style={{ background: 'none', border: 'none', cursor: 'pointer', fontWeight: 700 }}
             >
-              ✕
+              X
             </button>
           </div>
         )}
@@ -263,7 +263,7 @@ export default function AdminWorkspace() {
                 <div className="supervision-card-header">
                   <span className="supervision-card-title">Authorized Workforce</span>
                   <div className="supervision-card-icon" style={{ backgroundColor: '#eff6ff', color: '#2563eb' }}>
-                    👥
+                    
                   </div>
                 </div>
                 <div className="supervision-card-val">{employees.length}</div>
@@ -276,7 +276,7 @@ export default function AdminWorkspace() {
                 <div className="supervision-card-header">
                   <span className="supervision-card-title">Procurement Orders</span>
                   <div className="supervision-card-icon" style={{ backgroundColor: '#fef3c7', color: '#d97706' }}>
-                    📦
+                    
                   </div>
                 </div>
                 <div className="supervision-card-val">{orders.length}</div>
@@ -289,7 +289,7 @@ export default function AdminWorkspace() {
                 <div className="supervision-card-header">
                   <span className="supervision-card-title">Verified Raw Stock</span>
                   <div className="supervision-card-icon" style={{ backgroundColor: '#ecfdf5', color: '#059669' }}>
-                    🧵
+                    
                   </div>
                 </div>
                 <div className="supervision-card-val">{totalVerifiedStock}</div>
@@ -302,7 +302,7 @@ export default function AdminWorkspace() {
                 <div className="supervision-card-header">
                   <span className="supervision-card-title">Manufacturing Batches</span>
                   <div className="supervision-card-icon" style={{ backgroundColor: '#fdf4ff', color: '#c026d3' }}>
-                    ⚙️
+                    
                   </div>
                 </div>
                 <div className="supervision-card-val">{batches.length}</div>
@@ -447,7 +447,7 @@ export default function AdminWorkspace() {
                                 onClick={() => handleDeleteEmployee(emp)}
                                 title="Delete user"
                               >
-                                🗑️ Delete
+                                Delete
                               </button>
                             )}
                           </div>
@@ -459,7 +459,7 @@ export default function AdminWorkspace() {
                       <tr>
                         <td colSpan="7">
                           <div className="empty-state">
-                            <div className="empty-state-icon">👥</div>
+                            <div className="empty-state-icon"></div>
                             <h4>No Employees Registered</h4>
                             <p>Add your first factory employee and assign their operational role.</p>
                             <button
@@ -526,7 +526,7 @@ export default function AdminWorkspace() {
 
                     <div className="role-card-footer">
                       <span className="role-user-count">
-                        👥 {count} assigned employee(s)
+                        {count} assigned employee(s)
                       </span>
                       <button
                         className="btn-table-action"
@@ -591,7 +591,7 @@ export default function AdminWorkspace() {
                       <tr>
                         <td colSpan="5">
                           <div className="empty-state">
-                            <div className="empty-state-icon">🏢</div>
+                            <div className="empty-state-icon"></div>
                             <h4>No Suppliers in Directory</h4>
                             <p>Register fabric mills, trim vendors, and thread suppliers.</p>
                             <button
@@ -664,7 +664,7 @@ export default function AdminWorkspace() {
                       <tr>
                         <td colSpan="6">
                           <div className="empty-state">
-                            <div className="empty-state-icon">👔</div>
+                            <div className="empty-state-icon"></div>
                             <h4>No Products in Catalog</h4>
                             <p>Garments can be added by the General Manager in the production planning workspace.</p>
                           </div>
@@ -725,7 +725,7 @@ export default function AdminWorkspace() {
                       <tr>
                         <td colSpan="6">
                           <div className="empty-state">
-                            <div className="empty-state-icon">🧵</div>
+                            <div className="empty-state-icon"></div>
                             <h4>No Raw Materials Registered</h4>
                             <p>Raw materials can be registered by the General Manager in the procurement workspace.</p>
                           </div>

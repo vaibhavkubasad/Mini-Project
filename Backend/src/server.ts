@@ -4,10 +4,10 @@ import { prisma } from "./lib/prisma.js";
 
 const server = app.listen(config.port, () => {
   console.log(`=======================================================`);
-  console.log(`🧵 GARMENT MANUFACTURING SYSTEM (GMS) - BACKEND API`);
-  console.log(`🚀 Server running on: http://localhost:${config.port}`);
-  console.log(`🩺 Health check:      http://localhost:${config.port}/api/health`);
-  console.log(`📦 Phase 1:           Procurement to Production Plan Ready`);
+  console.log(`GARMENT MANUFACTURING SYSTEM (GMS) - BACKEND API`);
+  console.log(`Server running on: http://localhost:${config.port}`);
+  console.log(`Health check:      http://localhost:${config.port}/api/health`);
+  console.log(`Phase 1:           Procurement to Production Plan Ready`);
   console.log(`=======================================================`);
 });
 

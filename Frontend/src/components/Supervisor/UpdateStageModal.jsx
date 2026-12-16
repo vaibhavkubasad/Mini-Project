@@ -47,7 +47,7 @@ export default function UpdateStageModal({ batch, onClose, onSuccess }) {
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-container" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <h3>🔄 Supervise & Update Stage Status</h3>
+          <h3>Supervise & Update Stage Status</h3>
           <button className="btn-modal-close" onClick={onClose}>
             &times;
           </button>
@@ -109,7 +109,7 @@ export default function UpdateStageModal({ batch, onClose, onSuccess }) {
                 color: '#475569',
               }}
             >
-              <strong>🔒 Strict Sequential Rule:</strong>
+              <strong>Strict Sequential Rule:</strong>
               <div style={{ marginTop: '4px' }}>
                 &bull; <strong>Stitching</strong> requires <strong>Cutting</strong> to be Completed first.
                 <br />

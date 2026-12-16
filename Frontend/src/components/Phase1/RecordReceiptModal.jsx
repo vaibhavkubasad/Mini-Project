@@ -43,7 +43,7 @@ export default function RecordReceiptModal({ order, onClose, onSuccess }) {
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-container" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <h3>📥 Record Delivery Receipt</h3>
+          <h3>Record Delivery Receipt</h3>
           <button className="btn-modal-close" onClick={onClose}>
             &times;
           </button>
@@ -99,7 +99,7 @@ export default function RecordReceiptModal({ order, onClose, onSuccess }) {
 
             {condition === 'Damaged' && (
               <div className="alert-box error" style={{ fontSize: '0.8rem' }}>
-                ⚠️ Warning: Marking receipt condition as "Damaged" will strictly block General Manager verification per Phase 1 business rules.
+                Warning: Marking receipt condition as "Damaged" will strictly block General Manager verification per Phase 1 business rules.
               </div>
             )}
           </div>

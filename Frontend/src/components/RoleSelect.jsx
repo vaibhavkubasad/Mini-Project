@@ -86,7 +86,7 @@ export default function RoleSelect() {
 
       setMessage({
         type: 'success',
-        text: `✓ Login verified for ${res?.user?.name || selectedRole?.name}! Redirecting...`,
+        text: `Login verified for ${res?.user?.name || selectedRole?.name}! Redirecting...`,
       });
       setTimeout(() => {
         navigate(targetRoute);
@@ -210,7 +210,7 @@ export default function RoleSelect() {
                 alignItems: 'center',
               }}
             >
-              <span>⚡ Database has no users yet.</span>
+              <span>Database has no users yet.</span>
               <button
                 type="button"
                 onClick={() => setShowSetupModal(true)}
@@ -278,7 +278,7 @@ export default function RoleSelect() {
                 className="split-autofill-btn"
                 onClick={handlePrefill}
               >
-                ⚡ Auto-fill credentials for {selectedRole?.name}
+                Auto-fill credentials for {selectedRole?.name}
               </button>
             </div>
 

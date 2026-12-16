@@ -62,7 +62,7 @@ export default function CreateEmployeeModal({ rolesList, onClose, onSuccess }) {
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-container" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <h3>👥 Add New Employee & Assign Role</h3>
+          <h3>Add New Employee & Assign Role</h3>
           <button className="btn-modal-close" onClick={onClose}>
             &times;
           </button>

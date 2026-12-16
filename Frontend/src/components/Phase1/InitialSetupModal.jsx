@@ -37,7 +37,7 @@ export default function InitialSetupModal({ onClose, onSuccess }) {
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-container" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <h3>⚡ Initialize First User Account</h3>
+          <h3>Initialize First User Account</h3>
           <button className="btn-modal-close" onClick={onClose}>
             &times;
           </button>

@@ -4,25 +4,25 @@ export default function Features() {
   const features = [
     {
       category: "Order Management",
-      icon: "📋",
+      icon: "01",
       title: "Batch & Order Tracking",
       description: "Convert incoming customer garment orders into structured production batches, tracking exact quantities, fabric specifications, and delivery deadlines from day one."
     },
     {
       category: "Resource Planning",
-      icon: "⚡",
+      icon: "02",
       title: "Smart Production Scheduling",
       description: "Intelligently sequence manufacturing tasks based on order priority and customer due dates, automatically verifying raw material availability before floor release."
     },
     {
       category: "Shop Floor Control",
-      icon: "🔒",
+      icon: "03",
       title: "Governed Stage Progression",
       description: "Enforce strict prerequisite workflows so batches advance sequentially through Cutting, Stitching, Finishing, and Packing without skipped operations."
     },
     {
       category: "Quality Assurance",
-      icon: "🔍",
+      icon: "04",
       title: "Precision Quality Audits",
       description: "Capture passed, rejected, and reworked quantities per batch with real-time inspection logging and strict reconciliation against total batch quantities."
     }
