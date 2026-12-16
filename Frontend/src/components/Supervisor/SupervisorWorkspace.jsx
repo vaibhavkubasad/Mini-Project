@@ -21,6 +21,8 @@ export default function SupervisorWorkspace() {
   const [plans, setPlans] = useState([]);
   const [batches, setBatches] = useState([]);
   const [queueItems, setQueueItems] = useState([]);
+  const [reworks, setReworks] = useState([]);
+  const [inspections, setInspections] = useState([]);
   const [loading, setLoading] = useState(true);
 
   // Modals state
@@ -45,13 +47,17 @@ export default function SupervisorWorkspace() {
   const loadData = useCallback(async () => {
     setLoading(true);
     try {
-      const [plansRes, batchesRes] = await Promise.all([
+      const [plansRes, batchesRes, reworksRes, inspRes] = await Promise.all([
         api.productionPlans.list().catch(() => ({ data: [] })),
         api.batches.list().catch(() => ({ data: [] })),
+        api.qc.listReworks().catch(() => ({ data: [] })),
+        api.qc.listInspections().catch(() => ({ data: [] })),
       ]);
 
       setPlans(plansRes.data || []);
       setBatches(batchesRes.data || []);
+      setReworks(reworksRes.data || []);
+      setInspections(inspRes.data || []);
 
       // Load queue for currently selected workstation
       const queueRes = await api.stages.getQueue(activeQueueStage).catch(() => ({ data: [] }));
@@ -191,6 +197,15 @@ export default function SupervisorWorkspace() {
           >
             <span>Workstation Queues</span>
             <span className="tab-badge">{queueItems.length}</span>
+          </button>
+          <button
+            className={`workspace-tab-btn ${activeTab === 'reworks' ? 'active' : ''}`}
+            onClick={() => setActiveTab('reworks')}
+          >
+            <span>QC Rework Queue</span>
+            <span className="tab-badge" style={{ backgroundColor: reworks.length > 0 ? '#fee2e2' : undefined, color: reworks.length > 0 ? '#991b1b' : undefined }}>
+              {reworks.length}
+            </span>
           </button>
         </div>
       </nav>
@@ -816,6 +831,219 @@ export default function SupervisorWorkspace() {
                     </tbody>
                   </table>
                 </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'reworks' && (
+          <div className="workspace-section" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+            {/* QC Accepted Batches */}
+            <div className="table-card">
+              <div className="table-card-header">
+                <div>
+                  <h3 className="table-card-title">QC Accepted Batches</h3>
+                  <p style={{ margin: '4px 0 0', fontSize: '0.84rem', color: 'var(--text-muted)' }}>
+                    Completed batches verified and approved by the Quality Inspector.
+                  </p>
+                </div>
+              </div>
+              <div className="table-responsive">
+                <table className="custom-table">
+                    <thead>
+                      <tr>
+                        <th>Batch ID</th>
+                        <th>Batch Number</th>
+                        <th>Product Name</th>
+                        <th>Quantity</th>
+                        <th>QC Approval Status</th>
+                        <th>Inspector</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {inspections
+                        .filter((ins) => ins.result === 'Accepted')
+                        .map((ins) => (
+                          <tr key={ins.inspectionId}>
+                            <td><strong>#{ins.batch?.batchId}</strong></td>
+                            <td>{ins.batch?.batchNumber}</td>
+                            <td>{ins.batch?.productionPlan?.product?.productName || 'Shirts'}</td>
+                            <td>{ins.batch?.quantity} pcs</td>
+                            <td>
+                              <span className="status-badge" style={{ backgroundColor: '#dcfce7', color: '#166534' }}>
+                                Accepted
+                              </span>
+                            </td>
+                            <td>{ins.inspector?.name || 'Quality Inspector'}</td>
+                          </tr>
+                        ))}
+                      {inspections.filter((ins) => ins.result === 'Accepted').length === 0 && (
+                        <tr>
+                          <td colSpan="6">
+                            <div className="empty-state">
+                              <h4>No Accepted Batches Yet</h4>
+                              <p>Batches accepted by the Quality Inspector will appear here.</p>
+                            </div>
+                          </td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+              </div>
+            </div>
+
+            {/* QC Rejected / Rework Required */}
+            <div className="table-card">
+              <div className="table-card-header">
+                <div>
+                  <h3 className="table-card-title">QC Rejected / Rework Required</h3>
+                  <p style={{ margin: '4px 0 0', fontSize: '0.84rem', color: 'var(--text-muted)' }}>
+                    Batches rejected by the Quality Inspector with defect details, defective quantity, and comments.
+                  </p>
+                </div>
+              </div>
+              <div className="table-responsive">
+                <table className="custom-table">
+                    <thead>
+                      <tr>
+                        <th>Rework ID</th>
+                        <th>Batch ID</th>
+                        <th>Batch Number</th>
+                        <th>Product</th>
+                        <th>Total Qty</th>
+                        <th>Defective Qty</th>
+                        <th>Rejection Reason</th>
+                        <th>Inspector Comment</th>
+                        <th>Inspector</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {reworks.map((r) => {
+                        const rawText = r.remarks || r.inspection?.remarks || '';
+                        const defMatch = rawText.match(/\[Defective Qty:\s*(\d+)\]/i);
+                        const defQty = defMatch ? `${defMatch[1]} pcs` : '—';
+                        const cleanComment = rawText.replace(/\[Defective Qty:\s*\d+\]\s*/i, '').trim() || '—';
+
+                        return (
+                          <tr key={r.reworkId}>
+                            <td><strong>#{r.reworkId}</strong></td>
+                            <td><strong>#{r.inspection?.batch?.batchId}</strong></td>
+                            <td>{r.inspection?.batch?.batchNumber}</td>
+                            <td>{r.inspection?.batch?.productionPlan?.product?.productName || 'Shirts'}</td>
+                            <td>{r.inspection?.batch?.quantity} pcs</td>
+                            <td>{defQty}</td>
+                            <td>{r.reworkReason}</td>
+                            <td>{cleanComment}</td>
+                            <td>{r.inspection?.inspector?.name || 'Quality Inspector'}</td>
+                            <td><span className="status-badge">{r.status}</span></td>
+                            <td>
+                              {r.status === 'Pending' && (
+                                <button
+                                  className="btn-table-action"
+                                  onClick={async () => {
+                                    try {
+                                      await api.qc.updateReworkStatus(r.reworkId, 'In Progress');
+                                      showNotification('success', `Rework #${r.reworkId} marked In Progress.`);
+                                      loadData();
+                                    } catch (err) {
+                                      showNotification('error', err.message);
+                                    }
+                                  }}
+                                >
+                                  Start Rework
+                                </button>
+                              )}
+                              {r.status === 'In Progress' && (
+                                <button
+                                  className="btn-table-action"
+                                  onClick={async () => {
+                                    try {
+                                      await api.qc.updateReworkStatus(r.reworkId, 'Completed');
+                                      showNotification('success', `Rework #${r.reworkId} marked Completed.`);
+                                      loadData();
+                                    } catch (err) {
+                                      showNotification('error', err.message);
+                                    }
+                                  }}
+                                >
+                                  Complete Rework
+                                </button>
+                              )}
+                              {r.status === 'Completed' && <span style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>Done</span>}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                      {reworks.length === 0 && (
+                        <tr>
+                          <td colSpan="11">
+                            <div className="empty-state">
+                              <h4>No Rework Pieces</h4>
+                              <p>There are currently no batches rejected for rework by Quality Control.</p>
+                            </div>
+                          </td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+              </div>
+            </div>
+
+            {/* Pending QC */}
+            <div className="table-card">
+              <div className="table-card-header">
+                <div>
+                  <h3 className="table-card-title">Pending QC Verification</h3>
+                  <p style={{ margin: '4px 0 0', fontSize: '0.84rem', color: 'var(--text-muted)' }}>
+                    Completed batches awaiting Quality Inspector review.
+                  </p>
+                </div>
+              </div>
+              <div className="table-responsive">
+                <table className="custom-table">
+                    <thead>
+                      <tr>
+                        <th>Batch ID</th>
+                        <th>Batch Number</th>
+                        <th>Product Name</th>
+                        <th>Quantity</th>
+                        <th>QC Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {batches
+                        .filter(
+                          (b) =>
+                            b.status === 'Completed' &&
+                            !inspections.some((ins) => ins.batchId === b.batchId)
+                        )
+                        .map((b) => (
+                          <tr key={b.batchId}>
+                            <td><strong>#{b.batchId}</strong></td>
+                            <td>{b.batchNumber}</td>
+                            <td>{b.productionPlan?.product?.productName || 'Shirts'}</td>
+                            <td>{b.quantity} pcs</td>
+                            <td><span className="status-badge">Pending QC</span></td>
+                          </tr>
+                        ))}
+                      {batches.filter(
+                        (b) =>
+                          b.status === 'Completed' &&
+                          !inspections.some((ins) => ins.batchId === b.batchId)
+                      ).length === 0 && (
+                        <tr>
+                          <td colSpan="5">
+                            <div className="empty-state">
+                              <h4>No Batches Pending QC</h4>
+                              <p>All completed batches have been inspected.</p>
+                            </div>
+                          </td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
               </div>
             </div>
           </div>

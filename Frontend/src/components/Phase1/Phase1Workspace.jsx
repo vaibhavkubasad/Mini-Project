@@ -27,6 +27,7 @@ export default function Phase1Workspace() {
   const [orders, setOrders] = useState([]);
   const [products, setProducts] = useState([]);
   const [plans, setPlans] = useState([]);
+  const [reworks, setReworks] = useState([]);
   const [loading, setLoading] = useState(true);
 
   // Modals state
@@ -54,13 +55,14 @@ export default function Phase1Workspace() {
   const loadData = useCallback(async () => {
     setLoading(true);
     try {
-      const [suppRes, matRes, stockRes, ordRes, prodRes, planRes] = await Promise.all([
+      const [suppRes, matRes, stockRes, ordRes, prodRes, planRes, reworkRes] = await Promise.all([
         api.suppliers.list().catch(() => ({ data: [] })),
         api.rawMaterials.list().catch(() => ({ data: [] })),
         api.rawMaterials.getStockSummary().catch(() => ({ data: [] })),
         api.materialOrders.list().catch(() => ({ data: [] })),
         api.products.list().catch(() => ({ data: [] })),
         api.productionPlans.list().catch(() => ({ data: [] })),
+        api.qc.listReworks().catch(() => ({ data: [] })),
       ]);
 
       setSuppliers(suppRes.data || []);
@@ -69,6 +71,7 @@ export default function Phase1Workspace() {
       setOrders(ordRes.data || []);
       setProducts(prodRes.data || []);
       setPlans(planRes.data || []);
+      setReworks(reworkRes.data || []);
     } catch (err) {
       showNotification('error', `Error loading factory data: ${err.message}`);
     } finally {
@@ -236,6 +239,15 @@ export default function Phase1Workspace() {
           >
             <span>Production Plans</span>
             <span className="tab-badge">{plans.length}</span>
+          </button>
+          <button
+            className={`workspace-tab-btn ${activeTab === 'reworks' ? 'active' : ''}`}
+            onClick={() => setActiveTab('reworks')}
+          >
+            <span>QC Rework &amp; Rejections</span>
+            <span className="tab-badge" style={{ backgroundColor: reworks.length > 0 ? '#fee2e2' : undefined, color: reworks.length > 0 ? '#991b1b' : undefined }}>
+              {reworks.length}
+            </span>
           </button>
         </div>
       </nav>
@@ -1041,6 +1053,63 @@ export default function Phase1Workspace() {
                             >
                               + Add New Product
                             </button>
+                          </div>
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'reworks' && (
+          <div className="workspace-section">
+            <div className="panel-card">
+              <div className="panel-header">
+                <div>
+                  <h2 className="panel-title">QC Rework &amp; Rejected Batches</h2>
+                  <p className="panel-subtitle">
+                    Rejected pieces sent for rework by the Quality Inspector, including Batch ID and inspector comments.
+                  </p>
+                </div>
+              </div>
+              <div className="table-responsive">
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>Rework ID</th>
+                      <th>Batch ID</th>
+                      <th>Batch Number</th>
+                      <th>Product</th>
+                      <th>Quantity</th>
+                      <th>Rework Reason</th>
+                      <th>Inspector Comment</th>
+                      <th>Inspector</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {reworks.map((r) => (
+                      <tr key={r.reworkId}>
+                        <td><strong>#{r.reworkId}</strong></td>
+                        <td><strong>#{r.inspection?.batch?.batchId}</strong></td>
+                        <td>{r.inspection?.batch?.batchNumber}</td>
+                        <td>{r.inspection?.batch?.productionPlan?.product?.productName || 'Shirts'}</td>
+                        <td>{r.inspection?.batch?.quantity} pcs</td>
+                        <td>{r.reworkReason}</td>
+                        <td>{r.remarks || r.inspection?.remarks || '—'}</td>
+                        <td>{r.inspection?.inspector?.name || 'Quality Inspector'}</td>
+                        <td><span className="status-badge">{r.status}</span></td>
+                      </tr>
+                    ))}
+                    {reworks.length === 0 && (
+                      <tr>
+                        <td colSpan="9">
+                          <div className="empty-state">
+                            <h4>No QC Rework Items</h4>
+                            <p>All inspected batches have passed quality control or no rejections have been logged yet.</p>
                           </div>
                         </td>
                       </tr>
