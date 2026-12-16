@@ -43,6 +43,20 @@ export class ProductionPlanController {
     }
   }
 
+  static async confirmCompletion(req: Request, res: Response, next: NextFunction) {
+    try {
+      const planId = parseInt(String(req.params.id), 10);
+      const plan = await ProductionPlanService.confirmCompletion(planId);
+      res.json({
+        success: true,
+        data: plan,
+        message: `Production plan #${planId} confirmed as Completed.`,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
   static async deletePlan(req: Request, res: Response, next: NextFunction) {
     try {
       const planId = parseInt(String(req.params.id), 10);

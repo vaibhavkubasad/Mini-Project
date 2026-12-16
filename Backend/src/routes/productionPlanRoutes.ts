@@ -15,9 +15,15 @@ router.post(
   ProductionPlanController.createPlan
 );
 
-// View and filter ready production plans (Accessible to GM and Production Supervisor)
+// View and filter ready production plans (Accessible to GM, Production Supervisor, Sales Manager)
 router.get("/", authenticate, ProductionPlanController.listPlans);
 router.get("/:id", authenticate, ProductionPlanController.getPlanById);
+router.patch(
+  "/:id/confirm-completion",
+  authenticate,
+  requireRole(ROLES.SALES_MANAGER, ROLES.GENERAL_MANAGER, ROLES.ADMIN),
+  ProductionPlanController.confirmCompletion
+);
 router.delete(
   "/:id",
   authenticate,
