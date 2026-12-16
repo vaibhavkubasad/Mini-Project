@@ -15,6 +15,7 @@ export default function SupervisorWorkspace() {
 
   const [activeTab, setActiveTab] = useState('overview');
   const [stageFilter, setStageFilter] = useState('ALL');
+  const [batchSearchQuery, setBatchSearchQuery] = useState('');
   const [activeQueueStage, setActiveQueueStage] = useState('Cutting');
 
   // Data states
@@ -117,11 +118,26 @@ export default function SupervisorWorkspace() {
   const embroideryBatches = batches.filter((b) => b.currentStage === 'Embroidery');
   const finishingBatches = batches.filter((b) => b.currentStage === 'Finishing');
 
-  // Filter batches
+  // Filter batches by stage and batch number/ID search
+  const normalizedBatchQuery = batchSearchQuery.trim().toLowerCase();
+  const normalizedIdQuery = normalizedBatchQuery.startsWith('#')
+    ? normalizedBatchQuery.slice(1)
+    : normalizedBatchQuery;
+
   const filteredBatches = batches.filter((b) => {
-    if (stageFilter === 'ALL') return true;
-    if (stageFilter === 'COMPLETED') return b.status === 'Completed';
-    return b.currentStage?.toUpperCase() === stageFilter;
+    const matchesStage =
+      stageFilter === 'ALL'
+        ? true
+        : stageFilter === 'COMPLETED'
+        ? b.status === 'Completed'
+        : b.currentStage?.toUpperCase() === stageFilter;
+
+    if (!matchesStage) return false;
+    if (!normalizedBatchQuery) return true;
+
+    const batchNumberMatch = (b.batchNumber || '').toLowerCase().includes(normalizedBatchQuery);
+    const batchIdMatch = normalizedIdQuery !== '' && String(b.batchId).includes(normalizedIdQuery);
+    return batchNumberMatch || batchIdMatch;
   });
 
   return (
@@ -594,9 +610,32 @@ export default function SupervisorWorkspace() {
                     </button>
                   ))}
                 </div>
-                <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                  Showing {filteredBatches.length} of {batches.length} batches
-                </span>
+                <div className="supervisor-batches-controls">
+                  <div className="supervisor-search-wrap">
+                    <input
+                      type="text"
+                      className="supervisor-search-input"
+                      placeholder="Search by batch number or ID..."
+                      aria-label="Search batches by batch number or ID"
+                      value={batchSearchQuery}
+                      onChange={(e) => setBatchSearchQuery(e.target.value)}
+                    />
+                    {batchSearchQuery && (
+                      <button
+                        type="button"
+                        className="supervisor-search-clear"
+                        onClick={() => setBatchSearchQuery('')}
+                        aria-label="Clear batch search"
+                        title="Clear search"
+                      >
+                        &times;
+                      </button>
+                    )}
+                  </div>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
+                    Showing {filteredBatches.length} of {batches.length} batches
+                  </span>
+                </div>
               </div>
 
               <div className="table-responsive">
@@ -704,7 +743,24 @@ export default function SupervisorWorkspace() {
                           <div className="empty-state">
                             <div className="empty-state-icon"></div>
                             <h4>No Batches Found</h4>
-                            <p>Generate a batch from the Master Plans tab to start floor operations.</p>
+                            <p>
+                              {batches.length > 0
+                                ? 'No batches match your current search or stage filter.'
+                                : 'Generate a batch from the Master Plans tab to start floor operations.'}
+                            </p>
+                            {batches.length > 0 && (batchSearchQuery || stageFilter !== 'ALL') && (
+                              <button
+                                type="button"
+                                className="btn-table-action"
+                                style={{ marginTop: '0.75rem' }}
+                                onClick={() => {
+                                  setBatchSearchQuery('');
+                                  setStageFilter('ALL');
+                                }}
+                              >
+                                Reset Filters
+                              </button>
+                            )}
                           </div>
                         </td>
                       </tr>
