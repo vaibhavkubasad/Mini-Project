@@ -57,7 +57,7 @@ export default function CreateSupplierModal({ onClose, onSuccess }) {
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-container" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <h3>🏢 Add New Raw Material Supplier</h3>
+          <h3>Add New Raw Material Supplier</h3>
           <button className="btn-modal-close" onClick={onClose}>
             &times;
           </button>

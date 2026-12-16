@@ -83,7 +83,7 @@ export default function CreateOrderModal({ suppliers, rawMaterials, onClose, onS
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-container" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <h3>📦 Create Raw Material Order</h3>
+          <h3>Create Raw Material Order</h3>
           <button className="btn-modal-close" onClick={onClose}>
             &times;
           </button>
@@ -166,7 +166,7 @@ export default function CreateOrderModal({ suppliers, rawMaterials, onClose, onS
                         onClick={() => handleRemoveItem(index)}
                         title="Remove line"
                       >
-                        ✕
+                        X
                       </button>
                     )}
                   </div>

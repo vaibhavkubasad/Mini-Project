@@ -144,7 +144,7 @@ export default function SupervisorWorkspace() {
 
           <div className="workspace-user-bar">
             <div className="supervisor-badge-pill">
-              <span>👤 <strong>{user?.name || 'Production Supervisor'}</strong></span>
+              <span><strong>{user?.name || 'Production Supervisor'}</strong></span>
               <span className="supervisor-role-tag">Supervisor</span>
             </div>
 
@@ -169,27 +169,27 @@ export default function SupervisorWorkspace() {
             className={`workspace-tab-btn ${activeTab === 'overview' ? 'active' : ''}`}
             onClick={() => setActiveTab('overview')}
           >
-            <span>📊 Floor Overview &amp; Output</span>
+            <span>Floor Overview &amp; Output</span>
           </button>
           <button
             className={`workspace-tab-btn ${activeTab === 'plans' ? 'active' : ''}`}
             onClick={() => setActiveTab('plans')}
           >
-            <span>📋 Master Plans (from GM)</span>
+            <span>Master Plans (from GM)</span>
             <span className="tab-badge">{plans.length}</span>
           </button>
           <button
             className={`workspace-tab-btn ${activeTab === 'batches' ? 'active' : ''}`}
             onClick={() => setActiveTab('batches')}
           >
-            <span>⚙️ Active Batches &amp; Stages</span>
+            <span>Active Batches &amp; Stages</span>
             <span className="tab-badge">{batches.length}</span>
           </button>
           <button
             className={`workspace-tab-btn ${activeTab === 'queues' ? 'active' : ''}`}
             onClick={() => setActiveTab('queues')}
           >
-            <span>🚦 Workstation Queues</span>
+            <span>Workstation Queues</span>
             <span className="tab-badge">{queueItems.length}</span>
           </button>
         </div>
@@ -199,7 +199,7 @@ export default function SupervisorWorkspace() {
       <main className="workspace-content">
         {loading && (
           <div style={{ textAlign: 'center', padding: '0.5rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
-            <span>⏳ Synchronizing floor records with database...</span>
+            <span>Synchronizing floor records with database...</span>
           </div>
         )}
 
@@ -210,7 +210,7 @@ export default function SupervisorWorkspace() {
               onClick={() => setNotification(null)}
               style={{ background: 'none', border: 'none', cursor: 'pointer', fontWeight: 700 }}
             >
-              ✕
+              X
             </button>
           </div>
         )}
@@ -238,7 +238,7 @@ export default function SupervisorWorkspace() {
             {/* KPI Matrix */}
             <div className="stats-grid">
               <div className="stat-card">
-                <div className="stat-icon blue">📋</div>
+                <div className="stat-icon blue"></div>
                 <div className="stat-info">
                   <p>Master Plans (from GM)</p>
                   <h3>{plans.length}</h3>
@@ -247,7 +247,7 @@ export default function SupervisorWorkspace() {
               </div>
 
               <div className="stat-card">
-                <div className="stat-icon amber">⚙️</div>
+                <div className="stat-icon amber"></div>
                 <div className="stat-info">
                   <p>In-Production Batches</p>
                   <h3>{inProductionCount}</h3>
@@ -256,7 +256,7 @@ export default function SupervisorWorkspace() {
               </div>
 
               <div className="stat-card">
-                <div className="stat-icon green">📦</div>
+                <div className="stat-icon green"></div>
                 <div className="stat-info">
                   <p>Processed Units on Floor</p>
                   <h3>{totalUnitsOnFloor}</h3>
@@ -265,7 +265,7 @@ export default function SupervisorWorkspace() {
               </div>
 
               <div className="stat-card">
-                <div className="stat-icon olive">✨</div>
+                <div className="stat-icon olive"></div>
                 <div className="stat-info">
                   <p>Ready for Quality Inspection</p>
                   <h3>{completedCount}</h3>
@@ -286,7 +286,7 @@ export default function SupervisorWorkspace() {
               <div className="stage-pipeline-card cutting">
                 <div className="stage-pipeline-header">
                   <span className="stage-pipeline-title">1. Cutting Station</span>
-                  <span className="stage-pipeline-icon">✂️</span>
+                  <span className="stage-pipeline-icon"></span>
                 </div>
                 <div className="stage-pipeline-val">{cuttingBatches.length}</div>
                 <div className="stage-pipeline-desc">
@@ -297,7 +297,7 @@ export default function SupervisorWorkspace() {
               <div className="stage-pipeline-card stitching">
                 <div className="stage-pipeline-header">
                   <span className="stage-pipeline-title">2. Stitching Lines</span>
-                  <span className="stage-pipeline-icon">🧵</span>
+                  <span className="stage-pipeline-icon"></span>
                 </div>
                 <div className="stage-pipeline-val">{stitchingBatches.length}</div>
                 <div className="stage-pipeline-desc">
@@ -308,7 +308,7 @@ export default function SupervisorWorkspace() {
               <div className="stage-pipeline-card embroidery">
                 <div className="stage-pipeline-header">
                   <span className="stage-pipeline-title">3. Embroidery Unit</span>
-                  <span className="stage-pipeline-icon">🪡</span>
+                  <span className="stage-pipeline-icon"></span>
                 </div>
                 <div className="stage-pipeline-val">{embroideryBatches.length}</div>
                 <div className="stage-pipeline-desc">
@@ -319,7 +319,7 @@ export default function SupervisorWorkspace() {
               <div className="stage-pipeline-card finishing">
                 <div className="stage-pipeline-header">
                   <span className="stage-pipeline-title">4. Finishing &amp; Pressing</span>
-                  <span className="stage-pipeline-icon">✨</span>
+                  <span className="stage-pipeline-icon"></span>
                 </div>
                 <div className="stage-pipeline-val">{finishingBatches.length}</div>
                 <div className="stage-pipeline-desc">
@@ -330,7 +330,7 @@ export default function SupervisorWorkspace() {
               <div className="stage-pipeline-card completed">
                 <div className="stage-pipeline-header">
                   <span className="stage-pipeline-title">5. Ready for QC</span>
-                  <span className="stage-pipeline-icon">📦</span>
+                  <span className="stage-pipeline-icon"></span>
                 </div>
                 <div className="stage-pipeline-val">{completedCount}</div>
                 <div className="stage-pipeline-desc">
@@ -530,7 +530,7 @@ export default function SupervisorWorkspace() {
                       <tr>
                         <td colSpan="8">
                           <div className="empty-state">
-                            <div className="empty-state-icon">📋</div>
+                            <div className="empty-state-icon"></div>
                             <h4>No Production Plans from GM</h4>
                             <p>
                               The General Manager has not scheduled any plans yet. Plans will appear here once verified raw materials are reserved.
@@ -634,7 +634,7 @@ export default function SupervisorWorkspace() {
                                     }`}
                                     title={`${st.stageName}: ${st.status}`}
                                   >
-                                    {isCompleted ? '✓' : isInProgress ? '⏳' : '○'} {st.stageName}
+                                    {isCompleted ? '' : isInProgress ? '' : '○'} {st.stageName}
                                   </span>
                                   {idx < b.stages.length - 1 && (
                                     <span className="stage-stepper-arrow">&rarr;</span>
@@ -661,7 +661,7 @@ export default function SupervisorWorkspace() {
                                 : 'pending'
                             }`}
                           >
-                            {b.status === 'Completed' ? '✓ Ready for QC' : b.currentStage}
+                            {b.status === 'Completed' ? 'Ready for QC' : b.currentStage}
                           </span>
                         </td>
                         <td>
@@ -687,7 +687,7 @@ export default function SupervisorWorkspace() {
                       <tr>
                         <td colSpan="6">
                           <div className="empty-state">
-                            <div className="empty-state-icon">⚙️</div>
+                            <div className="empty-state-icon"></div>
                             <h4>No Batches Found</h4>
                             <p>Generate a batch from the Master Plans tab to start floor operations.</p>
                           </div>
@@ -716,7 +716,7 @@ export default function SupervisorWorkspace() {
                   className="btn-primary-action"
                   onClick={() => handleOfferNextBatch(activeQueueStage)}
                 >
-                  🚀 Offer Next Batch to {activeQueueStage}
+                  Offer Next Batch to {activeQueueStage}
                 </button>
               </div>
             </div>
@@ -803,7 +803,7 @@ export default function SupervisorWorkspace() {
                         <tr>
                           <td colSpan="6">
                             <div className="empty-state">
-                              <div className="empty-state-icon">🚦</div>
+                              <div className="empty-state-icon"></div>
                               <h4>Workstation Queue is Empty</h4>
                               <p>
                                 There are no batches waiting for the {activeQueueStage} workstation.

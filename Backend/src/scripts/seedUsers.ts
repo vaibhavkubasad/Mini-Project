@@ -24,7 +24,7 @@ async function seed() {
     },
   });
 
-  console.log('✓ Admin user setup completed:', admin.username, admin.name, admin.role);
+  console.log('[OK] Admin user setup completed:', admin.username, admin.name, admin.role);
   process.exit(0);
 }
 

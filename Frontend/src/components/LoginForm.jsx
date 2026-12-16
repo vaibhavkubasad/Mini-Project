@@ -127,7 +127,7 @@ export default function LoginForm() {
               <input 
                 id="input-password"
                 type="password" 
-                className="form-input" 
+                className="form-input"
                 required 
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}

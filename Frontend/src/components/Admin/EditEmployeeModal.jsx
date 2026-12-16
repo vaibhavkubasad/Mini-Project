@@ -42,7 +42,7 @@ export default function EditEmployeeModal({ employee, rolesList, onClose, onSucc
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-container" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <h3>✏️ Edit Employee & Reassign Role</h3>
+          <h3>Edit Employee & Reassign Role</h3>
           <button className="btn-modal-close" onClick={onClose}>
             &times;
           </button>

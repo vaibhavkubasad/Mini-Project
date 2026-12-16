@@ -144,7 +144,7 @@
 }
 
 .role-card-permissions li::before {
-  content: "✓";
+  content: "+";
   color: #059669;
   font-weight: 700;
 }

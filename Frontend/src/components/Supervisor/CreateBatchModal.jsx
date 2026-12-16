@@ -74,7 +74,7 @@ export default function CreateBatchModal({
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-container" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <h3>⚙️ Generate Production Batch</h3>
+          <h3>Generate Production Batch</h3>
           <button className="btn-modal-close" onClick={onClose}>
             &times;
           </button>
@@ -121,7 +121,7 @@ export default function CreateBatchModal({
                   <strong>Target Quantity:</strong> {selectedPlan.targetQuantity} units
                   {selectedPlan.rawMaterial && (
                     <div style={{ marginTop: '3px', fontSize: '0.8rem', color: '#047857' }}>
-                      🧵 <strong>Allocated Material:</strong> {selectedPlan.rawMaterial.materialName} ({selectedPlan.rawMaterial.requiredQuantity || selectedPlan.targetQuantity} {selectedPlan.rawMaterial.unit})
+                      <strong>Allocated Material:</strong> {selectedPlan.rawMaterial.materialName} ({selectedPlan.rawMaterial.requiredQuantity || selectedPlan.targetQuantity} {selectedPlan.rawMaterial.unit})
                     </div>
                   )}
                   <div style={{ marginTop: '4px', fontSize: '0.78rem' }}>

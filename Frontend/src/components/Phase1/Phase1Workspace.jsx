@@ -97,7 +97,7 @@ export default function Phase1Workspace() {
       await api.materialOrders.verify(orderId);
       showNotification(
         'success',
-        `✓ Order #${orderId} successfully verified by General Manager! Raw material stock updated atomically in database.`
+        `Order #${orderId} successfully verified by General Manager! Raw material stock updated atomically in database.`
       );
       loadData();
     } catch (err) {
@@ -183,7 +183,7 @@ export default function Phase1Workspace() {
 
           <div className="workspace-user-bar">
             <div className="user-badge-pill">
-              <span>👤 <strong>{user?.name || 'General Manager'}</strong></span>
+              <span><strong>{user?.name || 'General Manager'}</strong></span>
               <span className="user-role-tag">{user?.role || 'General Manager'}</span>
             </div>
             <button
@@ -207,34 +207,34 @@ export default function Phase1Workspace() {
             className={`workspace-tab-btn ${activeTab === 'dashboard' ? 'active' : ''}`}
             onClick={() => setActiveTab('dashboard')}
           >
-            <span>📊 Overview & KPIs</span>
+            <span>Overview & KPIs</span>
           </button>
           <button
             className={`workspace-tab-btn ${activeTab === 'orders' ? 'active' : ''}`}
             onClick={() => setActiveTab('orders')}
           >
-            <span>📦 Material Orders</span>
+            <span>Material Orders</span>
             <span className="tab-badge">{orders.length}</span>
           </button>
           <button
             className={`workspace-tab-btn ${activeTab === 'inventory' ? 'active' : ''}`}
             onClick={() => setActiveTab('inventory')}
           >
-            <span>🧵 Raw Materials & Stock</span>
+            <span>Raw Materials & Stock</span>
             <span className="tab-badge">{rawMaterials.length}</span>
           </button>
           <button
             className={`workspace-tab-btn ${activeTab === 'suppliers' ? 'active' : ''}`}
             onClick={() => setActiveTab('suppliers')}
           >
-            <span>🏢 Suppliers</span>
+            <span>Suppliers</span>
             <span className="tab-badge">{suppliers.length}</span>
           </button>
           <button
             className={`workspace-tab-btn ${activeTab === 'production' ? 'active' : ''}`}
             onClick={() => setActiveTab('production')}
           >
-            <span>📋 Production Plans</span>
+            <span>Production Plans</span>
             <span className="tab-badge">{plans.length}</span>
           </button>
         </div>
@@ -245,7 +245,7 @@ export default function Phase1Workspace() {
         {/* Notification Banner */}
         {loading && (
           <div style={{ textAlign: 'center', padding: '0.5rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
-            <span>⏳ Synchronizing factory data with server...</span>
+            <span>Synchronizing factory data with server...</span>
           </div>
         )}
         {notification && (
@@ -255,7 +255,7 @@ export default function Phase1Workspace() {
               onClick={() => setNotification(null)}
               style={{ background: 'none', border: 'none', cursor: 'pointer', fontWeight: 700 }}
             >
-              ✕
+              X
             </button>
           </div>
         )}
@@ -289,7 +289,7 @@ export default function Phase1Workspace() {
             {/* KPI Cards */}
             <div className="stats-grid">
               <div className="stat-card">
-                <div className="stat-icon green">🧵</div>
+                <div className="stat-icon green"></div>
                 <div className="stat-info">
                   <p>Verified Raw Materials</p>
                   <h3>{totalVerifiedStock}</h3>
@@ -298,7 +298,7 @@ export default function Phase1Workspace() {
               </div>
 
               <div className="stat-card">
-                <div className="stat-icon amber">⏳</div>
+                <div className="stat-icon amber"></div>
                 <div className="stat-info">
                   <p>Pending GM Verification</p>
                   <h3>{receivedAwaitingVerifyCount}</h3>
@@ -307,7 +307,7 @@ export default function Phase1Workspace() {
               </div>
 
               <div className="stat-card">
-                <div className="stat-icon blue">📦</div>
+                <div className="stat-icon blue"></div>
                 <div className="stat-info">
                   <p>Material Orders</p>
                   <h3>{orders.length}</h3>
@@ -316,7 +316,7 @@ export default function Phase1Workspace() {
               </div>
 
               <div className="stat-card">
-                <div className="stat-icon olive">📋</div>
+                <div className="stat-icon olive"></div>
                 <div className="stat-info">
                   <p>Master Production Plans</p>
                   <h3>{plans.length}</h3>
@@ -328,7 +328,7 @@ export default function Phase1Workspace() {
             {/* Visual Workflow Flow */}
             <div className="workflow-stepper-card">
               <div className="workflow-stepper-header">
-                <h3>🏭 End-to-End Manufacturing Flow</h3>
+                <h3>End-to-End Manufacturing Flow</h3>
                 <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                   General Manager — Procurement to Production Release
                 </span>
@@ -434,7 +434,7 @@ export default function Phase1Workspace() {
                             )}
                             {ord.status === 'Verified' && (
                               <span style={{ fontSize: '0.8rem', color: '#166534', fontWeight: 600 }}>
-                                ✓ Stock Added
+                                Stock Added
                               </span>
                             )}
                           </td>
@@ -613,13 +613,13 @@ export default function Phase1Workspace() {
                                   className="btn-table-action verify"
                                   onClick={() => handleVerifyOrder(ord.orderId)}
                                 >
-                                  ✓ GM Verify Order
+                                  GM Verify Order
                                 </button>
                               )}
 
                               {ord.status === 'Verified' && (
                                 <span style={{ fontSize: '0.8rem', color: '#166534', fontWeight: 600 }}>
-                                  ✓ Stock Verified
+                                  Stock Verified
                                 </span>
                               )}
                             </div>
@@ -632,7 +632,7 @@ export default function Phase1Workspace() {
                       <tr>
                         <td colSpan="7">
                           <div className="empty-state">
-                            <div className="empty-state-icon">📦</div>
+                            <div className="empty-state-icon"></div>
                             <h4>No Material Orders Found</h4>
                             <p>Create your first raw material procurement order with your supplier.</p>
                             <button
@@ -737,7 +737,7 @@ export default function Phase1Workspace() {
                             onClick={() => handleDeleteMaterial(item)}
                             title="Delete Raw Material"
                           >
-                            🗑️ Delete
+                            Delete
                           </button>
                         </td>
                       </tr>
@@ -747,7 +747,7 @@ export default function Phase1Workspace() {
                       <tr>
                         <td colSpan="8">
                           <div className="empty-state">
-                            <div className="empty-state-icon">🧵</div>
+                            <div className="empty-state-icon"></div>
                             <h4>No Raw Materials Registered</h4>
                             <p>Register fabric, thread, zippers, and trims in your factory catalog.</p>
                             <button
@@ -815,7 +815,7 @@ export default function Phase1Workspace() {
                       <tr>
                         <td colSpan="5">
                           <div className="empty-state">
-                            <div className="empty-state-icon">🏢</div>
+                            <div className="empty-state-icon"></div>
                             <h4>No Suppliers in Directory</h4>
                             <p>Add your first raw material supplier or mill vendor.</p>
                             <button
@@ -889,7 +889,7 @@ export default function Phase1Workspace() {
                           </div>
                           {p.rawMaterial && (
                             <div style={{ marginTop: '4px', fontSize: '0.75rem', color: '#047857', fontWeight: 600 }}>
-                              🧵 Material: {p.rawMaterial.materialName} ({p.rawMaterial.requiredQuantity || p.targetQuantity} {p.rawMaterial.unit})
+                              Material: {p.rawMaterial.materialName} ({p.rawMaterial.requiredQuantity || p.targetQuantity} {p.rawMaterial.unit})
                             </div>
                           )}
                         </td>
@@ -933,7 +933,7 @@ export default function Phase1Workspace() {
                             onClick={() => handleDeletePlan(p)}
                             title="Delete Production Plan"
                           >
-                            🗑️ Delete
+                            Delete
                           </button>
                         </td>
                       </tr>
@@ -943,7 +943,7 @@ export default function Phase1Workspace() {
                       <tr>
                         <td colSpan="9">
                           <div className="empty-state">
-                            <div className="empty-state-icon">📋</div>
+                            <div className="empty-state-icon"></div>
                             <h4>No Master Production Plans</h4>
                             <p>
                               Create a production plan once raw materials are verified in inventory.
@@ -967,7 +967,7 @@ export default function Phase1Workspace() {
             {/* GARMENT PRODUCTS CATALOG */}
             <div className="view-header" style={{ marginTop: '2.5rem' }}>
               <div className="view-title-group">
-                <h3>👗 Garment Products Catalog</h3>
+                <h3>Garment Products Catalog</h3>
                 <p>Catalog of garment styles and products available for factory production runs.</p>
               </div>
               <div className="view-actions-group">
@@ -1020,7 +1020,7 @@ export default function Phase1Workspace() {
                               onClick={() => handleDeleteProduct(prod)}
                               title="Delete Product"
                             >
-                              🗑️ Delete
+                              Delete
                             </button>
                           </td>
                         </tr>
@@ -1031,7 +1031,7 @@ export default function Phase1Workspace() {
                       <tr>
                         <td colSpan="7">
                           <div className="empty-state">
-                            <div className="empty-state-icon">👗</div>
+                            <div className="empty-state-icon"></div>
                             <h4>No Garment Products Registered</h4>
                             <p>Register shirts, trousers, or apparel to start scheduling production plans.</p>
                             <button

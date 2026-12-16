@@ -91,7 +91,7 @@ export default function CreatePlanModal({
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-container" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <h3>📋 Create Master Production Plan</h3>
+          <h3>Create Master Production Plan</h3>
           <button className="btn-modal-close" onClick={onClose}>
             &times;
           </button>
@@ -103,7 +103,7 @@ export default function CreatePlanModal({
 
             {/* LIVE MATERIAL READINESS CHECK CARD */}
             <div className={`readiness-card ${hasSufficientStock ? 'ready' : 'warning'}`}>
-              <div className="readiness-icon">{hasSufficientStock ? '🟢' : '🔴'}</div>
+              <div className="readiness-icon">{hasSufficientStock ? '[In Stock] ' : '[Low] '}</div>
               <div className="readiness-details">
                 <h4>
                   {hasSufficientStock

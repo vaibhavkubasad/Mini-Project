@@ -11,12 +11,12 @@ export default function RoleCard({ role }) {
   // Human-readable icon indicator
   const getIcon = (type) => {
     switch (type) {
-      case 'shield': return '🛡️';
-      case 'chart': return '📊';
-      case 'cogs': return '⚙️';
-      case 'check': return '✅';
-      case 'box': return '📦';
-      default: return '👤';
+      case 'shield': return 'AD';
+      case 'chart': return 'GM';
+      case 'cogs': return 'PS';
+      case 'check': return 'QC';
+      case 'box': return 'SM';
+      default: return 'US';
     }
   };
 
