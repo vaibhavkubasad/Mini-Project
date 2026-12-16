@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import { ROLES, getRoleById } from '../roles';
@@ -10,7 +11,6 @@ export default function RoleSelect() {
   const { role: routeRoleParam } = useParams();
   const { login, setUser, setToken } = useAuth();
 
-  // Default to Admin or the route parameter role
   const initialRole = routeRoleParam ? getRoleById(routeRoleParam) : ROLES[0];
   const [selectedRole, setSelectedRole] = useState(initialRole || ROLES[0]);
 
@@ -21,7 +21,6 @@ export default function RoleSelect() {
   const [hasNoUsers, setHasNoUsers] = useState(false);
   const [showSetupModal, setShowSetupModal] = useState(false);
 
-  // Check if system has users
   useEffect(() => {
     api.auth
       .checkStatus()
@@ -66,6 +65,7 @@ export default function RoleSelect() {
 
   const handleLogin = async (e) => {
     e.preventDefault();
+
     if (!username.trim() || !password.trim()) {
       setMessage({ type: 'error', text: 'Enter both username and password.' });
       return;
@@ -77,11 +77,15 @@ export default function RoleSelect() {
     try {
       const res = await login(username.trim(), password.trim());
       const userRole = res?.user?.role || selectedRole?.name;
+
       let targetRoute = '/workspace';
+
       if (userRole === 'Admin') {
         targetRoute = '/admin';
       } else if (userRole === 'Production Supervisor') {
         targetRoute = '/supervisor';
+      } else if (userRole === 'Quality Inspector') {
+        targetRoute = '/qc';
       } else if (userRole === 'Sales Manager') {
         targetRoute = '/sales';
       }
@@ -90,6 +94,7 @@ export default function RoleSelect() {
         type: 'success',
         text: `Login verified for ${res?.user?.name || selectedRole?.name}! Redirecting...`,
       });
+
       setTimeout(() => {
         navigate(targetRoute);
       }, 400);
@@ -115,40 +120,50 @@ export default function RoleSelect() {
     }
   };
 
-  // Demo bypass for immediate interface exploration
   const handleDemoBypass = async () => {
     const isAdmin = selectedRole?.name === 'Admin';
     const isSupervisor = selectedRole?.name === 'Production Supervisor';
+    const isQC = selectedRole?.name === 'Quality Inspector';
     const isSales = selectedRole?.name === 'Sales Manager';
+
     const defaultUsername = isAdmin
       ? 'prabhatjain'
       : isSupervisor
       ? 'production.supervisor'
+      : isQC
+      ? 'quality.inspector'
       : isSales
       ? 'sales.manager'
       : 'general.manager';
+
     const defaultPassword = isAdmin ? 'Prabhat@123' : 'factory123';
 
     try {
       const res = await login(defaultUsername, defaultPassword);
       const userRole = res?.user?.role || selectedRole?.name;
+
       const targetRoute =
         userRole === 'Admin'
           ? '/admin'
           : userRole === 'Production Supervisor'
           ? '/supervisor'
+          : userRole === 'Quality Inspector'
+          ? '/qc'
           : userRole === 'Sales Manager'
           ? '/sales'
           : '/workspace';
+
       navigate(targetRoute);
     } catch {
       const demoUser = {
-        userId: isAdmin ? 16 : isSupervisor ? 13 : isSales ? 15 : 11,
+        userId: isAdmin ? 16 : isSupervisor ? 13 : isQC ? 14 : isSales ? 15 : 11,
         username: defaultUsername,
         name: isAdmin
           ? 'Prabhat Jain'
           : isSupervisor
           ? 'Suresh Patil (Supervisor)'
+          : isQC
+          ? 'Quality Inspector'
           : isSales
           ? 'Anita Desai (Sales Manager)'
           : 'Rajesh Sharma (GM)',
@@ -158,21 +173,32 @@ export default function RoleSelect() {
             ? 'Admin'
             : isSupervisor
             ? 'Production Supervisor'
+            : isQC
+            ? 'Quality Inspector'
             : isSales
             ? 'Sales Manager'
             : 'General Manager'),
       };
+
       setUser(demoUser);
       setToken('demo-phase1-token');
-      navigate(isAdmin ? '/admin' : isSupervisor ? '/supervisor' : isSales ? '/sales' : '/workspace');
+
+      navigate(
+        isAdmin
+          ? '/admin'
+          : isSupervisor
+          ? '/supervisor'
+          : isQC
+          ? '/qc'
+          : isSales
+          ? '/sales'
+          : '/workspace'
+      );
     }
   };
 
   return (
     <div className="split-login-container">
-      {/* =========================================================================
-          LEFT HALF: BRAND SHOWCASE (Kaarva-style Atmospheric Editorial Side)
-         ========================================================================= */}
       <div className="split-login-visual">
         <div className="split-brand-header">
           <img
@@ -196,9 +222,6 @@ export default function RoleSelect() {
         </div>
       </div>
 
-      {/* =========================================================================
-          RIGHT HALF: CLEAN AUTHENTICATION FORM SIDE
-         ========================================================================= */}
       <div className="split-login-form-side">
         <div className="split-top-bar">
           <Link to="/" className="split-back-link">
@@ -247,7 +270,6 @@ export default function RoleSelect() {
             </div>
           )}
 
-          {/* Role Selection Tabs */}
           <div className="split-role-selector-label">Factory Role</div>
           <div className="split-role-pills">
             {ROLES.map((r) => (

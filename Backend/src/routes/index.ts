@@ -1,3 +1,4 @@
+
 import { Router } from "express";
 import authRoutes from "./authRoutes.js";
 import supplierRoutes from "./supplierRoutes.js";
@@ -7,6 +8,7 @@ import materialOrderRoutes from "./materialOrderRoutes.js";
 import productionPlanRoutes from "./productionPlanRoutes.js";
 import batchRoutes from "./batchRoutes.js";
 import stageRoutes from "./stageRoutes.js";
+import qcRoutes from "./qcRoutes.js";
 import salesRoutes from "./salesRoutes.js";
 import healthRoutes from "./healthRoutes.js";
 
@@ -20,8 +22,8 @@ apiRouter.use("/material-orders", materialOrderRoutes);
 apiRouter.use("/production-plans", productionPlanRoutes);
 apiRouter.use("/batches", batchRoutes);
 apiRouter.use("/stages", stageRoutes);
+apiRouter.use("/qc", qcRoutes);
 apiRouter.use("/sales", salesRoutes);
 apiRouter.use("/", healthRoutes);
 
 export default apiRouter;
-

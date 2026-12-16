@@ -143,4 +143,14 @@ export const api = {
     getQueue: (stageName) => request(`/stages/${stageName}/queue`),
     offerNextBatch: (stageName) => request(`/stages/${stageName}/next-batch`, { method: 'POST' }),
   },
+
+  // Quality Control & Rework
+  qc: {
+    getPendingBatches: () => request('/qc/pending-batches'),
+    listInspections: () => request('/qc/inspections'),
+    submitInspection: (data) => request('/qc/inspections', { method: 'POST', body: JSON.stringify(data) }),
+    listReworks: () => request('/qc/reworks'),
+    updateReworkStatus: (id, status, remarks) =>
+      request(`/qc/reworks/${id}`, { method: 'PATCH', body: JSON.stringify({ status, remarks }) }),
+  },
 };
