@@ -7,6 +7,7 @@ import materialOrderRoutes from "./materialOrderRoutes.js";
 import productionPlanRoutes from "./productionPlanRoutes.js";
 import batchRoutes from "./batchRoutes.js";
 import stageRoutes from "./stageRoutes.js";
+import qcRoutes from "./qcRoutes.js";
 import healthRoutes from "./healthRoutes.js";
 
 const apiRouter = Router();
@@ -19,6 +20,7 @@ apiRouter.use("/material-orders", materialOrderRoutes);
 apiRouter.use("/production-plans", productionPlanRoutes);
 apiRouter.use("/batches", batchRoutes);
 apiRouter.use("/stages", stageRoutes);
+apiRouter.use("/qc", qcRoutes);
 apiRouter.use("/", healthRoutes);
 
 export default apiRouter;
