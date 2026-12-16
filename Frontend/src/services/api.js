@@ -104,7 +104,24 @@ export const api = {
     },
     getById: (id) => request(`/production-plans/${id}`),
     create: (planData) => request('/production-plans', { method: 'POST', body: JSON.stringify(planData) }),
+    confirmCompletion: (id) => request(`/production-plans/${id}/confirm-completion`, { method: 'PATCH' }),
     delete: (id) => request(`/production-plans/${id}`, { method: 'DELETE' }),
+  },
+
+  // Sales Manager & Wholesale Dispatch
+  sales: {
+    listApprovedBatches: () => request('/sales/approved-batches'),
+    getApprovedBatchById: (batchId) => request(`/sales/approved-batches/${batchId}`),
+    approveBatchForSales: (batchId, data = {}) =>
+      request(`/sales/approved-batches/${batchId}`, { method: 'POST', body: JSON.stringify(data) }),
+    listDispatches: (params = {}) => {
+      const query = new URLSearchParams(params).toString();
+      return request(`/sales/dispatches${query ? `?${query}` : ''}`);
+    },
+    createDispatch: (dispatchData) =>
+      request('/sales/dispatches', { method: 'POST', body: JSON.stringify(dispatchData) }),
+    updateDispatchStatus: (id, status) =>
+      request(`/sales/dispatches/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) }),
   },
 
   // Batches (Floor Production)

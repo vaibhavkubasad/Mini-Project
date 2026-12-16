@@ -160,9 +160,22 @@ export class ProductionPlanService {
     };
   }
 
+  private static isBatchQCApproved(batch: {
+    inspections?: Array<{ result: string; status: string }>;
+    finishedStocks?: Array<{ stockId: number }>;
+  }): boolean {
+    if (batch.finishedStocks && batch.finishedStocks.length > 0) return true;
+    const approvedValues = ["approved", "passed", "sent to sales"];
+    return (batch.inspections || []).some(
+      (i) =>
+        approvedValues.includes((i.result || "").trim().toLowerCase()) ||
+        approvedValues.includes((i.status || "").trim().toLowerCase())
+    );
+  }
+
   /**
    * List production plans, filterable by status (e.g. status=ready / status=planned)
-   * This is used by Production Supervisor to view ready plans for batch generation.
+   * This is used by Production Supervisor & Sales Manager to view plans and QC readiness.
    */
   static async listPlans(status?: string, productId?: number) {
     const filterStatus = status?.toLowerCase() === "ready" ? "Planned" : status;
@@ -183,16 +196,36 @@ export class ProductionPlanService {
             batchNumber: true,
             quantity: true,
             status: true,
+            inspections: {
+              select: {
+                inspectionId: true,
+                result: true,
+                status: true,
+              },
+            },
+            finishedStocks: {
+              select: {
+                stockId: true,
+                quantity: true,
+              },
+            },
           },
         },
       },
       orderBy: { planId: "desc" },
     });
 
-    return plans.map((p) => ({
-      ...p,
-      rawMaterial: planMaterialStore.get(p.planId) || null,
-    }));
+    return plans.map((p) => {
+      const qcApprovedBatchesCount = p.batches.filter((b) => this.isBatchQCApproved(b)).length;
+      const totalBatchesCount = p.batches.length;
+      return {
+        ...p,
+        qcApprovedBatchesCount,
+        totalBatchesCount,
+        allBatchesQCApproved: totalBatchesCount > 0 && qcApprovedBatchesCount === totalBatchesCount,
+        rawMaterial: planMaterialStore.get(p.planId) || null,
+      };
+    });
   }
 
   /**
@@ -209,6 +242,19 @@ export class ProductionPlanService {
         batches: {
           include: {
             stages: true,
+            inspections: {
+              select: {
+                inspectionId: true,
+                result: true,
+                status: true,
+              },
+            },
+            finishedStocks: {
+              select: {
+                stockId: true,
+                quantity: true,
+              },
+            },
           },
         },
       },
@@ -218,9 +264,116 @@ export class ProductionPlanService {
       throw new AppError(`Production plan with ID ${planId} not found.`, 404);
     }
 
+    const qcApprovedBatchesCount = plan.batches.filter((b) => this.isBatchQCApproved(b)).length;
+    const totalBatchesCount = plan.batches.length;
+
     return {
       ...plan,
+      qcApprovedBatchesCount,
+      totalBatchesCount,
+      allBatchesQCApproved: totalBatchesCount > 0 && qcApprovedBatchesCount === totalBatchesCount,
       rawMaterial: planMaterialStore.get(plan.planId) || null,
+    };
+  }
+
+  /**
+   * Confirm that production for a plan is completed (Sales Manager / GM / Admin).
+   * Requires all batches under the plan to have passed QC approval.
+   */
+  static async confirmCompletion(planId: number) {
+    if (!planId || isNaN(planId)) {
+      throw new AppError("Valid production plan ID is required.", 400);
+    }
+
+    const existing = await prisma.productionPlan.findUnique({
+      where: { planId },
+      include: {
+        product: true,
+        batches: {
+          include: {
+            inspections: {
+              select: {
+                inspectionId: true,
+                result: true,
+                status: true,
+              },
+            },
+            finishedStocks: {
+              select: {
+                stockId: true,
+                quantity: true,
+              },
+            },
+          },
+        },
+      },
+    });
+
+    if (!existing) {
+      throw new AppError(`Production plan with ID ${planId} not found.`, 404);
+    }
+
+    if (existing.status.toUpperCase() === "COMPLETED") {
+      throw new AppError(`Production plan #${planId} is already marked as COMPLETED.`, 400);
+    }
+
+    if (existing.batches.length === 0) {
+      throw new AppError(
+        `Cannot confirm production completed: no batches have been created under Plan #${planId} yet.`,
+        400
+      );
+    }
+
+    const allApproved = existing.batches.every((b) => this.isBatchQCApproved(b));
+    if (!allApproved) {
+      const approvedCount = existing.batches.filter((b) => this.isBatchQCApproved(b)).length;
+      throw new AppError(
+        `Cannot confirm production completed: only ${approvedCount} of ${existing.batches.length} batch(es) under Plan #${planId} have passed QC approval.`,
+        400
+      );
+    }
+
+    const updated = await prisma.productionPlan.update({
+      where: { planId },
+      data: {
+        status: "COMPLETED",
+        endDate: existing.endDate ?? new Date(),
+      },
+      include: {
+        product: true,
+        creator: {
+          select: { userId: true, name: true, role: true },
+        },
+        batches: {
+          select: {
+            batchId: true,
+            batchNumber: true,
+            quantity: true,
+            status: true,
+            inspections: {
+              select: {
+                inspectionId: true,
+                result: true,
+                status: true,
+              },
+            },
+            finishedStocks: {
+              select: {
+                stockId: true,
+                quantity: true,
+              },
+            },
+          },
+        },
+      },
+    });
+
+    return {
+      ...updated,
+      qcApprovedBatchesCount: updated.batches.length,
+      totalBatchesCount: updated.batches.length,
+      allBatchesQCApproved: true,
+      rawMaterial: planMaterialStore.get(updated.planId) || null,
     };
   }
 

@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
@@ -11,10 +12,11 @@ import SalesWorkspace from './components/Sales/SalesWorkspace';
 
 function ProtectedRoute({ children }) {
   const { isAuthenticated } = useAuth();
-  // If not logged in, redirect to login/role select
+
   if (!isAuthenticated) {
     return <Navigate to="/signin" replace />;
   }
+
   return children;
 }
 
@@ -23,16 +25,14 @@ export default function App() {
     <AuthProvider>
       <BrowserRouter>
         <Routes>
-          {/* Main Landing Page as the system entry point */}
           <Route path="/" element={<LandingPage />} />
 
-          {/* Role selection & Login screen */}
           <Route path="/signin" element={<RoleSelect />} />
           <Route path="/login" element={<RoleSelect />} />
           <Route path="/usertype" element={<RoleSelect />} />
           <Route path="/login/:role" element={<RoleSelect />} />
 
-          {/* Production Supervisor Floor Operations Terminal */}
+          {/* Production Supervisor */}
           <Route
             path="/supervisor"
             element={
@@ -41,22 +41,7 @@ export default function App() {
               </ProtectedRoute>
             }
           />
-          <Route
-            path="/qc"
-            element={
-              <ProtectedRoute>
-                <QCWorkspace />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/sales"
-            element={
-              <ProtectedRoute>
-                <SalesWorkspace />
-              </ProtectedRoute>
-            }
-          />
+
           <Route
             path="/floor"
             element={
@@ -66,7 +51,36 @@ export default function App() {
             }
           />
 
-          {/* Admin Governance & Oversight Workspace */}
+          {/* Quality Inspector */}
+          <Route
+            path="/qc"
+            element={
+              <ProtectedRoute>
+                <QCWorkspace />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Sales Manager */}
+          <Route
+            path="/sales"
+            element={
+              <ProtectedRoute>
+                <SalesWorkspace />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/sales-manager"
+            element={
+              <ProtectedRoute>
+                <SalesWorkspace />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Admin */}
           <Route
             path="/admin"
             element={
@@ -76,7 +90,7 @@ export default function App() {
             }
           />
 
-          {/* Phase 1 General Manager & Procurement Workspace */}
+          {/* General Manager */}
           <Route
             path="/workspace"
             element={
@@ -85,6 +99,7 @@ export default function App() {
               </ProtectedRoute>
             }
           />
+
           <Route
             path="/gm"
             element={
@@ -94,7 +109,6 @@ export default function App() {
             }
           />
 
-          {/* Fallback route */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
