@@ -6,6 +6,7 @@ import RoleSelect from './components/RoleSelect';
 import Phase1Workspace from './components/Phase1/Phase1Workspace';
 import AdminWorkspace from './components/Admin/AdminWorkspace';
 import SupervisorWorkspace from './components/Supervisor/SupervisorWorkspace';
+import SalesWorkspace from './components/Sales/SalesWorkspace';
 
 function ProtectedRoute({ children }) {
   const { isAuthenticated } = useAuth();
@@ -54,6 +55,24 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <AdminWorkspace />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Sales Manager & Wholesale Dispatch Workspace */}
+          <Route
+            path="/sales"
+            element={
+              <ProtectedRoute>
+                <SalesWorkspace />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/sales-manager"
+            element={
+              <ProtectedRoute>
+                <SalesWorkspace />
               </ProtectedRoute>
             }
           />

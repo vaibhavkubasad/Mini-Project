@@ -27,6 +27,7 @@ export default function Phase1Workspace() {
   const [orders, setOrders] = useState([]);
   const [products, setProducts] = useState([]);
   const [plans, setPlans] = useState([]);
+  const [dispatches, setDispatches] = useState([]);
   const [loading, setLoading] = useState(true);
 
   // Modals state
@@ -51,16 +52,17 @@ export default function Phase1Workspace() {
   };
 
   // Fetch all Phase 1 resources
-  const loadData = useCallback(async () => {
-    setLoading(true);
+  const loadData = useCallback(async (silent = false) => {
+    if (!silent) setLoading(true);
     try {
-      const [suppRes, matRes, stockRes, ordRes, prodRes, planRes] = await Promise.all([
+      const [suppRes, matRes, stockRes, ordRes, prodRes, planRes, dispRes] = await Promise.all([
         api.suppliers.list().catch(() => ({ data: [] })),
         api.rawMaterials.list().catch(() => ({ data: [] })),
         api.rawMaterials.getStockSummary().catch(() => ({ data: [] })),
         api.materialOrders.list().catch(() => ({ data: [] })),
         api.products.list().catch(() => ({ data: [] })),
         api.productionPlans.list().catch(() => ({ data: [] })),
+        api.sales.listDispatches().catch(() => ({ data: [] })),
       ]);
 
       setSuppliers(suppRes.data || []);
@@ -69,15 +71,18 @@ export default function Phase1Workspace() {
       setOrders(ordRes.data || []);
       setProducts(prodRes.data || []);
       setPlans(planRes.data || []);
+      setDispatches(dispRes.data || []);
     } catch (err) {
-      showNotification('error', `Error loading factory data: ${err.message}`);
+      if (!silent) showNotification('error', `Error loading factory data: ${err.message}`);
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   }, []);
 
   useEffect(() => {
     loadData();
+    const interval = setInterval(() => loadData(true), 5000);
+    return () => clearInterval(interval);
   }, [loadData]);
 
   // Handle Mark as Ordered
@@ -236,6 +241,13 @@ export default function Phase1Workspace() {
           >
             <span>Production Plans</span>
             <span className="tab-badge">{plans.length}</span>
+          </button>
+          <button
+            className={`workspace-tab-btn ${activeTab === 'dispatches' ? 'active' : ''}`}
+            onClick={() => setActiveTab('dispatches')}
+          >
+            <span>Sales & Deliveries</span>
+            <span className="tab-badge">{dispatches.length}</span>
           </button>
         </div>
       </nav>
@@ -1041,6 +1053,94 @@ export default function Phase1Workspace() {
                             >
                               + Add New Product
                             </button>
+                          </div>
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* =========================================================================
+            TAB 6: SALES & WHOLESALE DELIVERIES (Reflected from Sales Manager Portal)
+           ========================================================================= */}
+        {activeTab === 'dispatches' && (
+          <div>
+            <div className="view-header">
+              <div className="view-title-group">
+                <h2>Wholesale Deliveries & Dispatch Status</h2>
+                <p>Live wholesale dispatch status updated by the Sales Manager (including Out for Delivery shipments).</p>
+              </div>
+              <div className="view-actions-group">
+                <button className="btn-secondary-action" onClick={loadData}>
+                  Refresh Status
+                </button>
+              </div>
+            </div>
+
+            <div className="table-card">
+              <div className="table-responsive">
+                <table className="custom-table">
+                  <thead>
+                    <tr>
+                      <th>Dispatch ID</th>
+                      <th>Batch ID / #</th>
+                      <th>Product</th>
+                      <th>Wholesale Shop</th>
+                      <th>Shop Address</th>
+                      <th>Transport Details</th>
+                      <th>Confirmed Qty</th>
+                      <th>Dispatch Date</th>
+                      <th>Delivery Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {dispatches.map((d) => (
+                      <tr key={d.dispatchId}>
+                        <td><strong>#{d.dispatchId}</strong></td>
+                        <td>
+                          <strong>#{d.stock?.batch?.batchId}</strong>
+                          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                            {d.stock?.batch?.batchNumber}
+                          </div>
+                        </td>
+                        <td>
+                          <div style={{ fontWeight: 600 }}>{d.stock?.product?.productName || 'N/A'}</div>
+                          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                            Plan #{d.stock?.batch?.planId}
+                          </div>
+                        </td>
+                        <td><strong>{d.customerName}</strong></td>
+                        <td style={{ maxWidth: '220px', fontSize: '0.84rem' }}>{d.address}</td>
+                        <td style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+                          {d.transportDetails || 'Standard Carrier'}
+                        </td>
+                        <td><strong>{d.quantity} units</strong></td>
+                        <td>{d.dispatchDate ? new Date(d.dispatchDate).toLocaleDateString() : 'Today'}</td>
+                        <td>
+                          <span
+                            className={`badge-status ${
+                              d.status === 'DELIVERED' || d.status === 'Delivered'
+                                ? 'verified'
+                                : 'in-production'
+                            }`}
+                          >
+                            {d.status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+
+                    {dispatches.length === 0 && (
+                      <tr>
+                        <td colSpan="9">
+                          <div className="empty-state">
+                            <div className="empty-state-icon"></div>
+                            <h4>No Wholesale Dispatches Yet</h4>
+                            <p>When the Sales Manager dispatches QC-approved batches, they will appear here as Out for Delivery.</p>
                           </div>
                         </td>
                       </tr>

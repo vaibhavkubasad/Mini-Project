@@ -82,6 +82,8 @@ export default function RoleSelect() {
         targetRoute = '/admin';
       } else if (userRole === 'Production Supervisor') {
         targetRoute = '/supervisor';
+      } else if (userRole === 'Sales Manager') {
+        targetRoute = '/sales';
       }
 
       setMessage({
@@ -117,10 +119,13 @@ export default function RoleSelect() {
   const handleDemoBypass = async () => {
     const isAdmin = selectedRole?.name === 'Admin';
     const isSupervisor = selectedRole?.name === 'Production Supervisor';
+    const isSales = selectedRole?.name === 'Sales Manager';
     const defaultUsername = isAdmin
       ? 'prabhatjain'
       : isSupervisor
       ? 'production.supervisor'
+      : isSales
+      ? 'sales.manager'
       : 'general.manager';
     const defaultPassword = isAdmin ? 'Prabhat@123' : 'factory123';
 
@@ -132,22 +137,34 @@ export default function RoleSelect() {
           ? '/admin'
           : userRole === 'Production Supervisor'
           ? '/supervisor'
+          : userRole === 'Sales Manager'
+          ? '/sales'
           : '/workspace';
       navigate(targetRoute);
     } catch {
       const demoUser = {
-        userId: isAdmin ? 16 : isSupervisor ? 13 : 11,
+        userId: isAdmin ? 16 : isSupervisor ? 13 : isSales ? 15 : 11,
         username: defaultUsername,
         name: isAdmin
           ? 'Prabhat Jain'
           : isSupervisor
           ? 'Suresh Patil (Supervisor)'
+          : isSales
+          ? 'Anita Desai (Sales Manager)'
           : 'Rajesh Sharma (GM)',
-        role: selectedRole?.name || (isAdmin ? 'Admin' : isSupervisor ? 'Production Supervisor' : 'General Manager'),
+        role:
+          selectedRole?.name ||
+          (isAdmin
+            ? 'Admin'
+            : isSupervisor
+            ? 'Production Supervisor'
+            : isSales
+            ? 'Sales Manager'
+            : 'General Manager'),
       };
       setUser(demoUser);
       setToken('demo-phase1-token');
-      navigate(isAdmin ? '/admin' : isSupervisor ? '/supervisor' : '/workspace');
+      navigate(isAdmin ? '/admin' : isSupervisor ? '/supervisor' : isSales ? '/sales' : '/workspace');
     }
   };
 
